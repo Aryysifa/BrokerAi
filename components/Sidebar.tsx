@@ -1,0 +1,89 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  LayoutDashboard,
+  FileText,
+  PieChart,
+  Lightbulb,
+  Brain,
+  ChevronRight,
+  Plus,
+} from "lucide-react";
+
+const navItems = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/applications", label: "Applications", icon: FileText },
+  { href: "/portfolio", label: "Portfolio", icon: PieChart },
+  { href: "/insights", label: "AI Insights", icon: Lightbulb },
+];
+
+export default function Sidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="w-64 min-h-screen flex flex-col" style={{ background: "#0d1117", borderRight: "1px solid #1e2a3a" }}>
+      {/* Logo */}
+      <div className="p-6 border-b" style={{ borderColor: "#1e2a3a" }}>
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+            <Brain size={18} className="text-white" />
+          </div>
+          <div>
+            <p className="font-bold text-white text-sm tracking-wide">MORTGAGE AI</p>
+            <p className="text-xs" style={{ color: "#64748b" }}>Underwriting Engine</p>
+          </div>
+        </div>
+      </div>
+
+      {/* New Application Button */}
+      <div className="px-4 pt-5">
+        <Link
+          href="/applications/new"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+          style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
+        >
+          <Plus size={15} />
+          New Application
+        </Link>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 px-3 pt-4 space-y-1">
+        {navItems.map(({ href, label, icon: Icon }) => {
+          const active = pathname === href || pathname.startsWith(href + "/");
+          return (
+            <Link
+              key={href}
+              href={href}
+              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all group"
+              style={{
+                background: active ? "rgba(29,78,216,0.15)" : "transparent",
+                color: active ? "#93c5fd" : "#64748b",
+                border: active ? "1px solid rgba(29,78,216,0.25)" : "1px solid transparent",
+              }}
+            >
+              <Icon size={16} />
+              <span className="flex-1">{label}</span>
+              {active && <ChevronRight size={13} />}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Footer */}
+      <div className="p-4 border-t" style={{ borderColor: "#1e2a3a" }}>
+        <div className="flex items-center gap-3 px-3 py-2">
+          <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+            U
+          </div>
+          <div>
+            <p className="text-xs text-white font-medium">Underwriter</p>
+            <p className="text-xs" style={{ color: "#475569" }}>Admin Access</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
