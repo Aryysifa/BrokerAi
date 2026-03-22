@@ -1,3 +1,4 @@
+import React from "react";
 import AppShell from "@/components/AppShell";
 import { mockApplications, formatCurrency } from "@/lib/data";
 import StatusBadge from "@/components/StatusBadge";
@@ -6,8 +7,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, MapPin, User, Briefcase, DollarSign, Shield, Brain, CheckCircle2, XCircle } from "lucide-react";
 import Link from "next/link";
 
-export default function ApplicationDetailPage({ params }: { params: { id: string } }) {
-  const app = mockApplications.find(a => a.id === params.id);
+export default function ApplicationDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = React.use(params as unknown as Promise<{ id: string }>);
+  const app = mockApplications.find(a => a.id === resolvedParams.id);
   if (!app) notFound();
 
   const metrics = [

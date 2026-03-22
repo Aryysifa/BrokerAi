@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   FileText,
@@ -10,7 +10,9 @@ import {
   Brain,
   ChevronRight,
   Plus,
+  LogOut,
 } from "lucide-react";
+import { useAuth } from "@/lib/auth-context";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -21,6 +23,17 @@ const navItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    logout();
+    router.push("/login");
+  };
+
+  const initials = user?.name
+    ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
+    : "U";
 
   return (
     <aside className="w-64 min-h-screen flex flex-col" style={{ background: "#0d1117", borderRight: "1px solid #1e2a3a" }}>
@@ -75,14 +88,22 @@ export default function Sidebar() {
       {/* Footer */}
       <div className="p-4 border-t" style={{ borderColor: "#1e2a3a" }}>
         <div className="flex items-center gap-3 px-3 py-2">
-          <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
-            U
+          <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+            {initials}
           </div>
-          <div>
-            <p className="text-xs text-white font-medium">Underwriter</p>
-            <p className="text-xs" style={{ color: "#475569" }}>Admin Access</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs text-white font-medium truncate">{user?.name ?? "Underwriter"}</p>
+            <p className="text-xs truncate" style={{ color: "#475569" }}>{user?.email ?? "Admin Access"}</p>
           </div>
         </div>
+        <button
+          onClick={handleLogout}
+          className="mt-2 flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs transition-all hover:bg-red-500/10 hover:text-red-400"
+          style={{ color: "#475569" }}
+        >
+          <LogOut size={13} />
+          Sign Out
+        </button>
       </div>
     </aside>
   );
