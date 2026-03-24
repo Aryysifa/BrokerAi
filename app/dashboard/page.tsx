@@ -1,177 +1,471 @@
+"use client";
+
+import { useState } from "react";
 import AppShell from "@/components/AppShell";
-import { mockApplications, portfolioData, insightRules, formatCurrency } from "@/lib/data";
-import { TrendingUp, TrendingDown, FileCheck, AlertTriangle, Brain, ArrowRight, Zap } from "lucide-react";
+import WorkflowBadge from "@/components/WorkflowBadge";
+import {
+  mockQueue,
+  formatCurrency,
+  workflowStatusLabels,
+  getAgeHours,
+  type QueueApplication,
+  type WorkflowStatus,
+} from "@/lib/data";
+import {
+  Flag,
+  ExternalLink,
+  MoreHorizontal,
+  ChevronUp,
+  AlertTriangle,
+  ArrowRight,
+} from "lucide-react";
 import Link from "next/link";
-import StatusBadge from "@/components/StatusBadge";
-import RiskBadge from "@/components/RiskBadge";
 
-const totalApproved = mockApplications.filter(a => a.status === "approved").length;
-const totalDeclined = mockApplications.filter(a => a.status === "declined").length;
-const totalVolume = mockApplications.reduce((s, a) => s + a.loanAmount, 0);
-const avgRisk = Math.round(mockApplications.reduce((s, a) => s + a.riskScore, 0) / mockApplications.length);
-const approvalRate = Math.round((totalApproved / mockApplications.length) * 100);
+// ─── Workflow pipeline stages ──────────────────────────────────────────────
 
-export default function DashboardPage() {
-  const recentApps = mockApplications.slice(0, 4);
-  const latestInsight = insightRules[0];
-  const thisMonth = portfolioData[portfolioData.length - 1];
-  const lastMonth = portfolioData[portfolioData.length - 2];
-  const approvalTrend = ((thisMonth.approved - lastMonth.approved) / lastMonth.approved * 100).toFixed(1);
+const pipelineStages: WorkflowStatus[] = [
+  "new_submission",
+  "initial_assessment",
+  "awaiting_documents",
+  "credit_assessment",
+  "conditionally_approved",
+  "formally_approved",
+];
+
+// ─── SLA display helper ────────────────────────────────────────────────────
+
+function SLACell({ app }: { app: QueueApplication }) {
+  const now = new Date("2024-12-05T12:00:00");
+  const deadline = new Date(app.slaDeadline);
+  const diffMs = deadline.getTime() - now.getTime();
+  const diffH = Math.abs(Math.round(diffMs / 3600000));
+
+  if (app.slaBreached) {
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-400">
+        <AlertTriangle size={11} />
+        {diffH}h overdue
+      </span>
+    );
+  }
+  if (diffMs < 0) {
+    return (
+      <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-400">
+        <AlertTriangle size={11} />
+        BREACHED
+      </span>
+    );
+  }
+  const color = diffH <= 4 ? "text-amber-400" : "text-slate-400";
+  return <span className={`text-xs ${color}`}>{diffH}h remaining</span>;
+}
+
+// ─── Risk score color ──────────────────────────────────────────────────────
+
+function riskColor(score: number): string {
+  if (score === 0) return "#64748b";
+  if (score >= 80) return "#10b981";
+  if (score >= 60) return "#f59e0b";
+  return "#ef4444";
+}
+
+// ─── Tab filter types ──────────────────────────────────────────────────────
+
+type TabKey = "all" | "mine" | "flagged" | "sla_breached";
+
+const MOCK_ME = "Sarah K.";
+
+function filterApps(apps: QueueApplication[], tab: TabKey): QueueApplication[] {
+  switch (tab) {
+    case "mine":
+      return apps.filter((a) => a.assignedTo === MOCK_ME);
+    case "flagged":
+      return apps.filter((a) => a.flagged);
+    case "sla_breached":
+      return apps.filter((a) => a.slaBreached);
+    default:
+      return apps;
+  }
+}
+
+// ─── Component ────────────────────────────────────────────────────────────
+
+export default function WorkQueuePage() {
+  const [activeTab, setActiveTab] = useState<TabKey>("all");
+
+  const mineCount = mockQueue.filter((a) => a.assignedTo === MOCK_ME).length;
+  const flaggedCount = mockQueue.filter((a) => a.flagged).length;
+  const slaBreachedCount = mockQueue.filter((a) => a.slaBreached).length;
+  const awaitingDocsCount = mockQueue.filter(
+    (a) => a.workflowStatus === "awaiting_documents"
+  ).length;
+  const unassignedCount = mockQueue.filter(
+    (a) => a.assignedTo === "Unassigned"
+  ).length;
+
+  const filtered = filterApps(mockQueue, activeTab);
+
+  const tabs: { key: TabKey; label: string; count: number }[] = [
+    { key: "all", label: "All Applications", count: mockQueue.length },
+    { key: "mine", label: "My Queue", count: mineCount },
+    { key: "flagged", label: "Flagged", count: flaggedCount },
+    { key: "sla_breached", label: "SLA Breached", count: slaBreachedCount },
+  ];
 
   return (
     <AppShell>
-      <div className="p-8 max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium" style={{ color: "#64748b" }}>AI Engine Active</span>
-          </div>
-          <h1 className="text-2xl font-bold text-white">Portfolio Overview</h1>
-          <p style={{ color: "#64748b" }} className="text-sm mt-1">Real-time underwriting intelligence · December 2024</p>
+      <div className="p-6 max-w-screen-2xl mx-auto">
+        {/* Page header */}
+        <div className="mb-5">
+          <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Work Queue</h1>
+          <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
+            Active lending pipeline — {mockQueue.length} applications
+          </p>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-4 gap-4 mb-8">
+        {/* Stats bar */}
+        <div className="grid grid-cols-4 gap-3 mb-5">
           {[
             {
-              label: "Total Loan Volume",
-              value: formatCurrency(totalVolume),
-              sub: `${mockApplications.length} applications`,
-              icon: <FileCheck size={18} />,
+              label: "Total Active",
+              value: mockQueue.length,
               color: "#3b82f6",
-              trend: `+${approvalTrend}%`,
-              up: true,
             },
             {
-              label: "Approval Rate",
-              value: `${approvalRate}%`,
-              sub: `${totalApproved} approved this period`,
-              icon: <TrendingUp size={18} />,
-              color: "#10b981",
-              trend: "+4.2% vs last month",
-              up: true,
-            },
-            {
-              label: "Avg Risk Score",
-              value: avgRisk,
-              sub: "Portfolio health index",
-              icon: <Brain size={18} />,
-              color: "#8b5cf6",
-              trend: "Strong",
-              up: true,
-            },
-            {
-              label: "Decline Rate",
-              value: `${Math.round((totalDeclined / mockApplications.length) * 100)}%`,
-              sub: `${totalDeclined} declined`,
-              icon: <AlertTriangle size={18} />,
+              label: "SLA Breached",
+              value: slaBreachedCount,
               color: "#ef4444",
-              trend: "-2.1% vs last month",
-              up: false,
             },
-          ].map((stat, i) => (
-            <div key={i} className="rounded-xl p-5 border" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-medium" style={{ color: "#64748b" }}>{stat.label}</span>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: `${stat.color}20`, color: stat.color }}>
-                  {stat.icon}
-                </div>
-              </div>
-              <p className="text-2xl font-bold text-white mb-1">{stat.value}</p>
-              <p className="text-xs" style={{ color: "#475569" }}>{stat.sub}</p>
-              <div className="mt-2 flex items-center gap-1">
-                {stat.up ? <TrendingUp size={11} className="text-emerald-400" /> : <TrendingDown size={11} className="text-red-400" />}
-                <span className="text-xs" style={{ color: stat.up ? "#34d399" : "#f87171" }}>{stat.trend}</span>
-              </div>
+            {
+              label: "Awaiting Docs",
+              value: awaitingDocsCount,
+              color: "#f59e0b",
+            },
+            {
+              label: "Pending Assignment",
+              value: unassignedCount,
+              color: "#8b5cf6",
+            },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded px-4 py-3 border flex items-center justify-between"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)", boxShadow: "var(--shadow)" }}
+            >
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
+                {stat.label}
+              </span>
+              <span
+                className="text-lg font-bold"
+                style={{ color: stat.color }}
+              >
+                {stat.value}
+              </span>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-6">
-          {/* Recent Applications */}
-          <div className="col-span-2 rounded-xl border" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-            <div className="flex items-center justify-between p-5 border-b" style={{ borderColor: "#1e2a3a" }}>
-              <h2 className="font-semibold text-white text-sm">Recent Applications</h2>
-              <Link href="/applications" className="text-xs flex items-center gap-1 hover:text-blue-300 transition-colors" style={{ color: "#3b82f6" }}>
-                View all <ArrowRight size={12} />
-              </Link>
-            </div>
-            <div className="divide-y" style={{ borderColor: "#1e2a3a" }}>
-              {recentApps.map((app) => (
-                <Link
-                  key={app.id}
-                  href={`/applications/${app.id}`}
-                  className="flex items-center gap-4 p-4 hover:bg-white/5 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
-                    {app.applicantName.split(" ").map(n => n[0]).join("")}
+        {/* Pipeline visual */}
+        <div
+          className="rounded border p-3 mb-5"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)", boxShadow: "var(--shadow)" }}
+        >
+          <p className="text-xs font-semibold mb-2.5 uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>
+            Pipeline
+          </p>
+          <div className="flex items-center gap-1">
+            {pipelineStages.map((stage, i) => {
+              const count = mockQueue.filter(
+                (a) => a.workflowStatus === stage
+              ).length;
+              const active = count > 0;
+              return (
+                <div key={stage} className="flex items-center flex-1 min-w-0">
+                  <div
+                    className="flex-1 rounded px-2 py-1.5 text-center min-w-0"
+                    style={{
+                      background: active
+                        ? "rgba(59,130,246,0.08)"
+                        : "var(--bg-panel)",
+                      border: active
+                        ? "1px solid rgba(59,130,246,0.25)"
+                        : "1px solid var(--border)",
+                    }}
+                  >
+                    <p
+                      className="text-xs font-semibold leading-tight truncate"
+                      style={{ color: active ? "#3b82f6" : "var(--text-faint)" }}
+                    >
+                      {workflowStatusLabels[stage]}
+                    </p>
+                    <p
+                      className="text-sm font-bold mt-0.5"
+                      style={{ color: active ? "#3b82f6" : "var(--text-faint)" }}
+                    >
+                      {count}
+                    </p>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{app.applicantName}</p>
-                    <p className="text-xs truncate" style={{ color: "#475569" }}>{app.id} · {formatCurrency(app.loanAmount)}</p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <RiskBadge score={app.riskScore} size="sm" />
-                    <StatusBadge status={app.status} />
-                  </div>
-                </Link>
-              ))}
-            </div>
+                  {i < pipelineStages.length - 1 && (
+                    <ArrowRight
+                      size={12}
+                      className="flex-shrink-0 mx-1"
+                      style={{ color: "var(--text-faint)" }}
+                    />
+                  )}
+                </div>
+              );
+            })}
           </div>
+        </div>
 
-          {/* Right Column */}
-          <div className="space-y-4">
-            {/* AI Activity */}
-            <div className="rounded-xl border p-5" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-              <div className="flex items-center gap-2 mb-4">
-                <Zap size={15} style={{ color: "#a78bfa" }} />
-                <h2 className="font-semibold text-white text-sm">Latest AI Refinement</h2>
-              </div>
-              <div className="rounded-lg p-3 mb-3" style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}>
-                <p className="text-xs font-medium mb-1" style={{ color: "#a78bfa" }}>{latestInsight.metric}</p>
-                <div className="flex items-center gap-2 text-xs" style={{ color: "#64748b" }}>
-                  <span className="line-through">{latestInsight.previousThreshold}{latestInsight.metric.includes("Score") ? "" : "%"}</span>
-                  <span className="text-white font-medium">→ {latestInsight.newThreshold}{latestInsight.metric.includes("Score") ? "" : "%"}</span>
-                </div>
-              </div>
-              <p className="text-xs mb-3" style={{ color: "#64748b" }}>{latestInsight.impact}</p>
-              <div className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: "#475569" }}>Confidence</span>
-                <span className="text-xs font-medium text-emerald-400">{latestInsight.confidence}%</span>
-              </div>
-              <div className="mt-1.5 h-1.5 rounded-full" style={{ background: "#1e2a3a" }}>
-                <div className="h-1.5 rounded-full bg-emerald-400" style={{ width: `${latestInsight.confidence}%` }} />
-              </div>
-              <Link href="/insights" className="mt-3 text-xs flex items-center gap-1 hover:text-purple-300 transition-colors" style={{ color: "#8b5cf6" }}>
-                View all insights <ArrowRight size={11} />
-              </Link>
-            </div>
+        {/* Filter tabs */}
+        <div
+          className="flex items-center gap-1 mb-0 border-b"
+          style={{ borderColor: "var(--border)" }}
+        >
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className="px-4 py-2.5 text-xs font-medium transition-colors relative flex items-center gap-2"
+              style={{
+                color: activeTab === tab.key ? "#3b82f6" : "var(--text-muted)",
+                borderBottom:
+                  activeTab === tab.key
+                    ? "2px solid #3b82f6"
+                    : "2px solid transparent",
+              }}
+            >
+              {tab.label}
+              <span
+                className="px-1.5 py-0.5 rounded text-xs font-semibold"
+                style={{
+                  background:
+                    activeTab === tab.key
+                      ? "rgba(59,130,246,0.12)"
+                      : "var(--bg-panel)",
+                  color: activeTab === tab.key ? "#3b82f6" : "var(--text-muted)",
+                  border: "1px solid var(--border)",
+                }}
+              >
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
 
-            {/* This Month Stats */}
-            <div className="rounded-xl border p-5" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-              <h2 className="font-semibold text-white text-sm mb-4">December Performance</h2>
-              <div className="space-y-3">
+        {/* Table */}
+        <div
+          className="rounded-b border border-t-0"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
+        >
+          <table className="w-full text-xs">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-panel)" }}>
                 {[
-                  { label: "Approvals", value: thisMonth.approved, color: "#10b981" },
-                  { label: "Declines", value: thisMonth.declined, color: "#ef4444" },
-                  { label: "Defaults", value: thisMonth.defaults, color: "#f97316" },
-                ].map(item => (
-                  <div key={item.label} className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
-                      <span className="text-xs" style={{ color: "#64748b" }}>{item.label}</span>
-                    </div>
-                    <span className="text-sm font-semibold text-white">{item.value}</span>
-                  </div>
+                  "",
+                  "Application",
+                  "Loan",
+                  "Property",
+                  "Workflow Status",
+                  "SLA",
+                  "Assigned To",
+                  "Risk",
+                  "Broker",
+                  "Actions",
+                ].map((col, i) => (
+                  <th
+                    key={i}
+                    className="px-3 py-3 text-left font-semibold uppercase tracking-wider"
+                    style={{ color: "var(--text-faint)", fontSize: "10px" }}
+                  >
+                    <span className="flex items-center gap-1">
+                      {col}
+                      {i > 0 && i < 9 && col && (
+                        <ChevronUp size={10} style={{ color: "var(--text-faint)" }} />
+                      )}
+                    </span>
+                  </th>
                 ))}
-                <div className="pt-2 border-t mt-2" style={{ borderColor: "#1e2a3a" }}>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs" style={{ color: "#64748b" }}>Revenue</span>
-                    <span className="text-sm font-bold text-white">{formatCurrency(thisMonth.revenue)}</span>
-                  </div>
-                </div>
-              </div>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((app) => {
+                const ageH = getAgeHours(app.submittedAt);
+                return (
+                  <tr
+                    key={app.id}
+                    className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5 group"
+                    style={{
+                      borderBottom: "1px solid var(--border)",
+                      borderLeft: app.slaBreached
+                        ? "2px solid #ef4444"
+                        : "2px solid transparent",
+                    }}
+                  >
+                    {/* Priority indicator */}
+                    <td className="pl-3 pr-1 py-3 w-6">
+                      {app.flagged && (
+                        <span title={app.flagReason}>
+                          <Flag
+                            size={12}
+                            style={{ color: "#ef4444" }}
+                          />
+                        </span>
+                      )}
+                    </td>
+
+                    {/* Application */}
+                    <td className="px-3 py-3">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="font-mono font-semibold"
+                          style={{ color: "#3b82f6", fontSize: "11px" }}
+                        >
+                          {app.id}
+                        </span>
+                        {app.flagged && (
+                          <span
+                            className="text-xs px-1.5 py-0.5 rounded border font-medium"
+                            style={{
+                              color: "#f87171",
+                              background: "rgba(239,68,68,0.08)",
+                              borderColor: "rgba(239,68,68,0.25)",
+                              fontSize: "10px",
+                            }}
+                          >
+                            {app.priority.toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      <p
+                        className="font-medium mt-0.5 whitespace-nowrap"
+                        style={{ color: "var(--text-primary)", fontSize: "12px" }}
+                      >
+                        {app.applicantName}
+                      </p>
+                      <p style={{ color: "var(--text-faint)", fontSize: "10px" }}>
+                        {ageH}h ago
+                      </p>
+                    </td>
+
+                    {/* Loan */}
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <p className="font-bold" style={{ fontSize: "12px", color: "var(--text-primary)" }}>
+                        {formatCurrency(app.loanAmount)}
+                      </p>
+                      <p
+                        className="capitalize mt-0.5"
+                        style={{ color: "var(--text-muted)", fontSize: "11px" }}
+                      >
+                        {app.loanType}
+                      </p>
+                    </td>
+
+                    {/* Property */}
+                    <td
+                      className="px-3 py-3 max-w-[160px]"
+                      style={{ color: "var(--text-secondary)", fontSize: "11px" }}
+                    >
+                      <span className="truncate block">{app.propertyAddress}</span>
+                    </td>
+
+                    {/* Workflow Status */}
+                    <td className="px-3 py-3">
+                      <WorkflowBadge status={app.workflowStatus} />
+                    </td>
+
+                    {/* SLA */}
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <SLACell app={app} />
+                    </td>
+
+                    {/* Assigned To */}
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      <span
+                        className="text-xs font-medium"
+                        style={{
+                          color:
+                            app.assignedTo === "Unassigned"
+                              ? "#f59e0b"
+                              : "var(--text-primary)",
+                        }}
+                      >
+                        {app.assignedTo}
+                      </span>
+                    </td>
+
+                    {/* Risk */}
+                    <td className="px-3 py-3 whitespace-nowrap">
+                      {app.riskScore === 0 ? (
+                        <span style={{ color: "var(--text-faint)" }}>—</span>
+                      ) : (
+                        <span
+                          className="font-bold font-mono text-sm"
+                          style={{ color: riskColor(app.riskScore) }}
+                        >
+                          {app.riskScore}
+                        </span>
+                      )}
+                    </td>
+
+                    {/* Broker */}
+                    <td
+                      className="px-3 py-3"
+                      style={{ color: "var(--text-muted)", fontSize: "11px" }}
+                    >
+                      <span className="truncate block max-w-[120px]">
+                        {app.brokerName}
+                      </span>
+                    </td>
+
+                    {/* Actions */}
+                    <td className="px-3 py-3">
+                      <div className="flex items-center gap-1.5">
+                        <Link
+                          href={`/applications/${app.id}`}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium text-white transition-colors hover:opacity-90"
+                          style={{ background: "rgba(59,130,246,0.2)", border: "1px solid rgba(59,130,246,0.3)" }}
+                        >
+                          <ExternalLink size={11} />
+                          Open
+                        </Link>
+                        <button
+                          className="w-6 h-6 flex items-center justify-center rounded transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                          style={{ color: "var(--text-muted)" }}
+                        >
+                          <MoreHorizontal size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+
+          {/* Pagination footer */}
+          <div
+            className="flex items-center justify-between px-4 py-3 border-t"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <p className="text-xs" style={{ color: "var(--text-faint)" }}>
+              Showing {filtered.length} of {mockQueue.length} applications
+            </p>
+            <div className="flex items-center gap-1">
+              {[1].map((p) => (
+                <button
+                  key={p}
+                  className="w-7 h-7 rounded text-xs font-medium"
+                  style={{
+                    background: "rgba(59,130,246,0.12)",
+                    color: "#3b82f6",
+                    border: "1px solid rgba(59,130,246,0.25)",
+                  }}
+                >
+                  {p}
+                </button>
+              ))}
             </div>
           </div>
         </div>
