@@ -168,12 +168,12 @@ function RightPanel({
     <div className="space-y-3">
       {/* Loan Summary */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
         <h3
           className="text-xs font-semibold uppercase tracking-wider mb-3"
-          style={{ color: "#475569" }}
+          style={{ color: "var(--text-faint)" }}
         >
           Loan Summary
         </h3>
@@ -200,9 +200,9 @@ function RightPanel({
             <div
               key={i}
               className="flex items-center justify-between py-1.5 border-b last:border-0"
-              style={{ borderColor: "#1e2a3a" }}
+              style={{ borderColor: "var(--border)" }}
             >
-              <span className="text-xs" style={{ color: "#64748b" }}>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                 {item.label}
               </span>
               <span
@@ -224,18 +224,18 @@ function RightPanel({
 
       {/* Risk Metrics */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
         <h3
           className="text-xs font-semibold uppercase tracking-wider mb-3"
-          style={{ color: "#475569" }}
+          style={{ color: "var(--text-faint)" }}
         >
           Risk Metrics
         </h3>
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs" style={{ color: "#64748b" }}>
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>
               Risk Score
             </span>
             <span
@@ -258,7 +258,7 @@ function RightPanel({
           )}
           {pd > 0 && (
             <div className="flex items-center justify-between pt-1">
-              <span className="text-xs" style={{ color: "#64748b" }}>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                 PD
               </span>
               <span
@@ -271,7 +271,7 @@ function RightPanel({
           )}
           {lgd > 0 && (
             <div className="flex items-center justify-between">
-              <span className="text-xs" style={{ color: "#64748b" }}>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                 LGD
               </span>
               <span className="text-xs font-semibold text-white">
@@ -285,12 +285,12 @@ function RightPanel({
       {/* Borrower Quick Stats */}
       {app && (
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <h3
             className="text-xs font-semibold uppercase tracking-wider mb-3"
-            style={{ color: "#475569" }}
+            style={{ color: "var(--text-faint)" }}
           >
             Borrower
           </h3>
@@ -307,7 +307,7 @@ function RightPanel({
               },
             ].map((item, i) => (
               <div key={i} className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: "#64748b" }}>
+                <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                   {item.label}
                 </span>
                 <span className="text-xs font-semibold text-white">
@@ -340,7 +340,7 @@ function SummaryTab({
       {/* AI Assessment */}
       {app && (
         <div
-          className="rounded-lg border p-4"
+          className="rounded border p-4"
           style={{
             background: "rgba(124,58,237,0.05)",
             borderColor: "rgba(124,58,237,0.2)",
@@ -348,7 +348,7 @@ function SummaryTab({
         >
           <div className="flex items-center gap-2 mb-3">
             <Brain size={15} style={{ color: "#a78bfa" }} />
-            <span className="text-sm font-semibold text-white">
+            <span className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               AI Assessment
             </span>
             <span
@@ -362,12 +362,12 @@ function SummaryTab({
               {app.aiDecision}
             </span>
           </div>
-          <p className="text-sm leading-relaxed" style={{ color: "#94a3b8" }}>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
             {app.aiReasoning}
           </p>
           <div className="mt-3 flex items-center gap-4">
             <div>
-              <p className="text-xs mb-1" style={{ color: "#64748b" }}>
+              <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>
                 Risk Score
               </p>
               <span
@@ -378,7 +378,7 @@ function SummaryTab({
               </span>
             </div>
             <div className="flex-1">
-              <p className="text-xs mb-1" style={{ color: "#64748b" }}>
+              <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>
                 Confidence
               </p>
               <div
@@ -401,10 +401,10 @@ function SummaryTab({
       {/* Borrower Details */}
       {app && (
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
-          <h3 className="text-sm font-semibold text-white mb-3">
+          <h3 className="text-sm font-semibold  mb-3">
             Borrower Profile
           </h3>
           <div className="grid grid-cols-2 gap-3">
@@ -451,7 +451,7 @@ function SummaryTab({
                   {d.icon}
                 </div>
                 <div>
-                  <p className="text-xs" style={{ color: "#64748b" }}>
+                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                     {d.label}
                   </p>
                   <p
@@ -466,7 +466,7 @@ function SummaryTab({
           </div>
           <div
             className="flex items-start gap-2.5 mt-3 pt-3 border-t"
-            style={{ borderColor: "#1e2a3a" }}
+            style={{ borderColor: "var(--border)" }}
           >
             <div
               className="w-6 h-6 rounded flex items-center justify-center flex-shrink-0 mt-0.5"
@@ -475,7 +475,7 @@ function SummaryTab({
               <MapPin size={13} />
             </div>
             <div>
-              <p className="text-xs" style={{ color: "#64748b" }}>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 Property Address
               </p>
               <p className="text-xs font-medium text-white mt-0.5">
@@ -488,10 +488,10 @@ function SummaryTab({
 
       {/* Workflow Timeline */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
-        <h3 className="text-sm font-semibold text-white mb-4">
+        <h3 className="text-sm font-semibold  mb-4">
           Workflow Timeline
         </h3>
         <div className="flex items-center gap-0">
@@ -566,7 +566,7 @@ function SummaryTab({
 function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> }) {
   if (!app) {
     return (
-      <div className="text-center py-12" style={{ color: "#64748b" }}>
+      <div className="text-center py-12" style={{ color: "var(--text-muted)" }}>
         Financial data not available for this application.
       </div>
     );
@@ -591,8 +591,8 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
       <div className="grid grid-cols-2 gap-4">
         {/* Income Assessment */}
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
             Income Assessment
@@ -654,8 +654,8 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
 
         {/* Expense & Liability */}
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
             Expenses & Liabilities
@@ -694,7 +694,7 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
                     borderBottom: i < 4 ? "1px solid #1e2a3a" : "none",
                   }}
                 >
-                  <td className="py-2 pr-3" style={{ color: "#94a3b8" }}>
+                  <td className="py-2 pr-3" style={{ color: "var(--text-secondary)" }}>
                     {row.label}
                   </td>
                   <td
@@ -722,8 +722,8 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
 
       {/* Serviceability Summary */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
       >
         <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
           Serviceability Summary
@@ -744,7 +744,7 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
             {
               label: "UMI",
               value: formatCurrency(surplus),
-              color: "#94a3b8",
+              color: "var(--text-secondary)",
             },
             {
               label: "Result",
@@ -753,7 +753,7 @@ function FinancialsTab({ app }: { app: ReturnType<typeof mockApplications.find> 
             },
           ].map((item, i) => (
             <div key={i} className="text-center">
-              <p className="text-xs mb-1" style={{ color: "#64748b" }}>
+              <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>
                 {item.label}
               </p>
               <p
@@ -783,8 +783,8 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
       <div className="grid grid-cols-2 gap-4">
         {/* Property Details */}
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
             Property Details
@@ -799,12 +799,12 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
               { label: "Zoning", value: "R2 Low Density" },
             ].map((item, i) => (
               <div key={i} className="flex justify-between gap-3">
-                <span className="text-xs" style={{ color: "#64748b" }}>
+                <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                   {item.label}
                 </span>
                 <span
                   className="text-xs font-medium text-right"
-                  style={{ color: "#e2e8f0" }}
+                  style={{ color: "var(--text-primary)" }}
                 >
                   {item.value}
                 </span>
@@ -815,8 +815,8 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
 
         {/* Valuation */}
         <div
-          className="rounded-lg border p-4"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-4"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
             Valuation
@@ -845,7 +845,7 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
               { label: "Valuer", value: "CoreLogic Valuations" },
             ].map((item, i) => (
               <div key={i} className="flex justify-between gap-3">
-                <span className="text-xs" style={{ color: "#64748b" }}>
+                <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                   {item.label}
                 </span>
                 <span
@@ -864,8 +864,8 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
 
       {/* Mortgage Details */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
         <h3 className="text-xs font-semibold text-white mb-3 uppercase tracking-wider">
           Mortgage Details
@@ -880,10 +880,10 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
             { label: "Security Position", value: "1st" },
           ].map((item, i) => (
             <div key={i}>
-              <p className="text-xs mb-1" style={{ color: "#64748b" }}>
+              <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>
                 {item.label}
               </p>
-              <p className="text-sm font-semibold text-white">{item.value}</p>
+              <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>{item.value}</p>
             </div>
           ))}
         </div>
@@ -891,16 +891,16 @@ function SecurityTab({ app }: { app: ReturnType<typeof mockApplications.find> })
 
       {/* Map placeholder */}
       <div
-        className="rounded-lg border flex items-center justify-center"
+        className="rounded border flex items-center justify-center"
         style={{
-          background: "#0a0e1a",
-          borderColor: "#1e2a3a",
+          background: "var(--bg-panel)",
+          borderColor: "var(--border)",
           height: "160px",
         }}
       >
         <div className="text-center">
           <MapPin size={24} className="mx-auto mb-2" style={{ color: "#334155" }} />
-          <p className="text-xs" style={{ color: "#475569" }}>
+          <p className="text-xs" style={{ color: "var(--text-faint)" }}>
             Property location — map integration pending
           </p>
         </div>
@@ -1000,7 +1000,7 @@ function DocumentsTab() {
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-white">Document Checklist</h3>
+        <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Document Checklist</h3>
         <button
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium text-white"
           style={{
@@ -1012,18 +1012,18 @@ function DocumentsTab() {
         </button>
       </div>
       <div
-        className="rounded-lg border overflow-hidden"
-        style={{ borderColor: "#1e2a3a" }}
+        className="rounded border overflow-hidden"
+        style={{ borderColor: "var(--border)" }}
       >
         <table className="w-full text-xs">
           <thead>
-            <tr style={{ background: "#0a0e1a", borderBottom: "1px solid #1e2a3a" }}>
+            <tr style={{ background: "var(--bg-panel)", borderBottom: "1px solid var(--border)" }}>
               {["Document", "Required", "Status", "Received", "Verified By", "Actions"].map(
                 (col) => (
                   <th
                     key={col}
                     className="px-3 py-2.5 text-left font-semibold uppercase tracking-wider"
-                    style={{ color: "#475569", fontSize: "10px" }}
+                    style={{ color: "var(--text-faint)", fontSize: "10px" }}
                   >
                     {col}
                   </th>
@@ -1031,14 +1031,14 @@ function DocumentsTab() {
               )}
             </tr>
           </thead>
-          <tbody style={{ background: "#0d1117" }}>
+          <tbody style={{ background: "var(--bg-card)" }}>
             {docs.map((doc, i) => (
               <tr
                 key={i}
-                className="hover:bg-white/5 transition-colors"
-                style={{ borderBottom: "1px solid #1a2233" }}
+                className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                style={{ borderBottom: "1px solid var(--border)" }}
               >
-                <td className="px-3 py-2.5 font-medium text-white">
+                <td className="px-3 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>
                   {doc.name}
                 </td>
                 <td className="px-3 py-2.5">
@@ -1047,7 +1047,7 @@ function DocumentsTab() {
                       Required
                     </span>
                   ) : (
-                    <span className="text-xs" style={{ color: "#475569" }}>
+                    <span className="text-xs" style={{ color: "var(--text-faint)" }}>
                       Optional
                     </span>
                   )}
@@ -1055,13 +1055,13 @@ function DocumentsTab() {
                 <td className="px-3 py-2.5">{statusBadge(doc.status)}</td>
                 <td
                   className="px-3 py-2.5"
-                  style={{ color: "#94a3b8" }}
+                  style={{ color: "var(--text-secondary)" }}
                 >
                   {doc.receivedDate}
                 </td>
                 <td
                   className="px-3 py-2.5"
-                  style={{ color: "#94a3b8" }}
+                  style={{ color: "var(--text-secondary)" }}
                 >
                   {doc.verifiedBy}
                 </td>
@@ -1070,7 +1070,7 @@ function DocumentsTab() {
                     doc.status !== "not_required" && (
                       <button
                         className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs transition-colors hover:bg-white/10"
-                        style={{ color: "#64748b" }}
+                        style={{ color: "var(--text-muted)" }}
                       >
                         <Download size={11} />
                         View
@@ -1137,10 +1137,10 @@ function ConditionsTab({ appId }: { appId: string }) {
 
       {/* Summary bar */}
       <div
-        className="rounded-lg border p-3 flex items-center justify-between"
-        style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+        className="rounded border p-3 flex items-center justify-between"
+        style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
       >
-        <p className="text-xs" style={{ color: "#94a3b8" }}>
+        <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
           <span className="text-white font-semibold">{satisfied}</span> of{" "}
           <span className="text-white font-semibold">{conditions.length}</span>{" "}
           conditions satisfied.{" "}
@@ -1168,30 +1168,30 @@ function ConditionSection({
 
   return (
     <div
-      className="rounded-lg border overflow-hidden"
-      style={{ borderColor: "#1e2a3a" }}
+      className="rounded border overflow-hidden"
+      style={{ borderColor: "var(--border)" }}
     >
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-white/5 transition-colors"
-        style={{ background: "#0a0e1a" }}
+        className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+        style={{ background: "var(--bg-panel)" }}
       >
         <span className="text-xs font-semibold text-white">{title}</span>
         <div className="flex items-center gap-2">
-          <span className="text-xs" style={{ color: "#64748b" }}>
+          <span className="text-xs" style={{ color: "var(--text-muted)" }}>
             {items.length} conditions
           </span>
           {open ? (
-            <ChevronDown size={14} style={{ color: "#64748b" }} />
+            <ChevronDown size={14} style={{ color: "var(--text-muted)" }} />
           ) : (
-            <ChevronRight size={14} style={{ color: "#64748b" }} />
+            <ChevronRight size={14} style={{ color: "var(--text-muted)" }} />
           )}
         </div>
       </button>
       {open && (
-        <table className="w-full text-xs" style={{ background: "#0d1117" }}>
+        <table className="w-full text-xs" style={{ background: "var(--bg-card)" }}>
           <thead>
-            <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+            <tr style={{ borderBottom: "1px solid var(--border)" }}>
               {[
                 "#",
                 "Condition",
@@ -1204,7 +1204,7 @@ function ConditionSection({
                 <th
                   key={col}
                   className="px-3 py-2 text-left font-semibold uppercase tracking-wider"
-                  style={{ color: "#475569", fontSize: "10px" }}
+                  style={{ color: "var(--text-faint)", fontSize: "10px" }}
                 >
                   {col}
                 </th>
@@ -1217,7 +1217,7 @@ function ConditionSection({
                 <td
                   colSpan={7}
                   className="px-3 py-4 text-center"
-                  style={{ color: "#475569" }}
+                  style={{ color: "var(--text-faint)" }}
                 >
                   No conditions in this category.
                 </td>
@@ -1226,27 +1226,27 @@ function ConditionSection({
               items.map((c, i) => (
                 <tr
                   key={c.id}
-                  className="hover:bg-white/5 transition-colors"
-                  style={{ borderBottom: "1px solid #1a2233" }}
+                  className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                  style={{ borderBottom: "1px solid var(--border)" }}
                 >
                   <td
                     className="px-3 py-2.5 font-mono"
-                    style={{ color: "#475569" }}
+                    style={{ color: "var(--text-faint)" }}
                   >
                     {i + 1}
                   </td>
-                  <td className="px-3 py-2.5 text-white max-w-[200px]">
+                  <td className="px-3 py-2.5  max-w-[200px]"style={{ color: "var(--text-primary)" }}>
                     <span className="block leading-snug">{c.description}</span>
                   </td>
                   <td
                     className="px-3 py-2.5"
-                    style={{ color: "#94a3b8" }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {responsibleLabel(c.responsibleParty)}
                   </td>
                   <td
                     className="px-3 py-2.5 whitespace-nowrap font-mono"
-                    style={{ color: "#94a3b8" }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {fmtDate(c.dueDate)}
                   </td>
@@ -1255,7 +1255,7 @@ function ConditionSection({
                   </td>
                   <td
                     className="px-3 py-2.5"
-                    style={{ color: "#475569" }}
+                    style={{ color: "var(--text-faint)" }}
                   >
                     {c.notes ?? "—"}
                   </td>
@@ -1272,7 +1272,7 @@ function ConditionSection({
                       </button>
                       <button
                         className="px-2 py-1 rounded text-xs font-medium transition-colors hover:bg-white/10"
-                        style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+                        style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
                       >
                         Note
                       </button>
@@ -1297,19 +1297,19 @@ function NotesTab({ appId }: { appId: string }) {
     <div className="space-y-4">
       {/* New note input */}
       <div
-        className="rounded-lg border p-4"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="rounded border p-4"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
         <textarea
           className="w-full bg-transparent text-sm resize-none outline-none"
-          style={{ color: "#e2e8f0", minHeight: "80px" }}
+          style={{ color: "var(--text-primary)", minHeight: "80px" }}
           placeholder="Add internal note..."
         />
         <div
           className="flex items-center justify-between mt-3 pt-3 border-t"
-          style={{ borderColor: "#1e2a3a" }}
+          style={{ borderColor: "var(--border)" }}
         >
-          <label className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: "#94a3b8" }}>
+          <label className="flex items-center gap-2 text-xs cursor-pointer" style={{ color: "var(--text-secondary)" }}>
             <input type="checkbox" className="accent-blue-500" defaultChecked />
             <Lock size={11} />
             Internal only
@@ -1326,7 +1326,7 @@ function NotesTab({ appId }: { appId: string }) {
       {/* Notes feed */}
       <div className="space-y-3">
         {notes.length === 0 && (
-          <div className="text-center py-8" style={{ color: "#475569" }}>
+          <div className="text-center py-8" style={{ color: "var(--text-faint)" }}>
             No notes yet.
           </div>
         )}
@@ -1344,13 +1344,13 @@ function NotesTab({ appId }: { appId: string }) {
           return (
             <div
               key={note.id}
-              className="rounded-lg border p-4"
+              className="rounded border p-4"
               style={{
                 background: isSystem
                   ? "rgba(59,130,246,0.04)"
                   : note.isInternal
                   ? "rgba(124,58,237,0.05)"
-                  : "#0d1117",
+                  : "var(--bg-card)",
                 borderColor: isSystem
                   ? "rgba(59,130,246,0.2)"
                   : note.isInternal
@@ -1383,7 +1383,7 @@ function NotesTab({ appId }: { appId: string }) {
                     <span className="text-xs font-semibold text-white">
                       {note.author}
                     </span>
-                    <span className="text-xs" style={{ color: "#64748b" }}>
+                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                       {note.authorRole}
                     </span>
                     {note.isInternal && !isSystem && (
@@ -1400,12 +1400,12 @@ function NotesTab({ appId }: { appId: string }) {
                     )}
                     <span
                       className="text-xs ml-auto font-mono"
-                      style={{ color: "#475569" }}
+                      style={{ color: "var(--text-faint)" }}
                     >
                       {fmtDateTime(note.createdAt)}
                     </span>
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "#94a3b8" }}>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                     {note.content}
                   </p>
                 </div>
@@ -1426,22 +1426,22 @@ function AuditTab({ appId }: { appId: string }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-white">Audit Trail</h3>
+        <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>Audit Trail</h3>
         <button
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-white/5"
-          style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5"
+          style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
         >
           <Download size={12} />
           Export
         </button>
       </div>
       <div
-        className="rounded-lg border overflow-hidden"
-        style={{ borderColor: "#1e2a3a" }}
+        className="rounded border overflow-hidden"
+        style={{ borderColor: "var(--border)" }}
       >
         <table className="w-full text-xs">
           <thead>
-            <tr style={{ background: "#0a0e1a", borderBottom: "1px solid #1e2a3a" }}>
+            <tr style={{ background: "var(--bg-panel)", borderBottom: "1px solid var(--border)" }}>
               {[
                 "Timestamp",
                 "Action",
@@ -1453,7 +1453,7 @@ function AuditTab({ appId }: { appId: string }) {
                 <th
                   key={col}
                   className="px-3 py-2.5 text-left font-semibold uppercase tracking-wider"
-                  style={{ color: "#475569", fontSize: "10px" }}
+                  style={{ color: "var(--text-faint)", fontSize: "10px" }}
                 >
                   {col}
                 </th>
@@ -1466,7 +1466,7 @@ function AuditTab({ appId }: { appId: string }) {
                 <td
                   colSpan={6}
                   className="px-3 py-6 text-center"
-                  style={{ color: "#475569", background: "#0d1117" }}
+                  style={{ color: "var(--text-faint)", background: "var(--bg-card)" }}
                 >
                   No audit events recorded.
                 </td>
@@ -1475,33 +1475,33 @@ function AuditTab({ appId }: { appId: string }) {
               events.map((evt, i) => (
                 <tr
                   key={evt.id}
-                  className="hover:bg-white/5 transition-colors"
+                  className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
                   style={{
                     background: i % 2 === 0 ? "#0d1117" : "rgba(255,255,255,0.015)",
-                    borderBottom: "1px solid #1a2233",
+                    borderBottom: "1px solid var(--border)",
                   }}
                 >
                   <td
                     className="px-3 py-2.5 font-mono whitespace-nowrap"
-                    style={{ color: "#64748b", fontSize: "10px" }}
+                    style={{ color: "var(--text-muted)", fontSize: "10px" }}
                   >
                     {fmtDateTime(evt.performedAt)}
                   </td>
-                  <td className="px-3 py-2.5 font-semibold text-white whitespace-nowrap">
+                  <td className="px-3 py-2.5 font-semibold  whitespace-nowrap"style={{ color: "var(--text-primary)" }}>
                     {evt.action}
                   </td>
                   <td
                     className="px-3 py-2.5 whitespace-nowrap"
-                    style={{ color: "#94a3b8" }}
+                    style={{ color: "var(--text-secondary)" }}
                   >
                     {evt.performedBy}
                   </td>
-                  <td className="px-3 py-2.5" style={{ color: "#94a3b8" }}>
+                  <td className="px-3 py-2.5" style={{ color: "var(--text-secondary)" }}>
                     {evt.detail}
                   </td>
                   <td
                     className="px-3 py-2.5 font-mono"
-                    style={{ color: "#64748b" }}
+                    style={{ color: "var(--text-muted)" }}
                   >
                     {evt.fieldChanged ?? "—"}
                   </td>
@@ -1516,7 +1516,7 @@ function AuditTab({ appId }: { appId: string }) {
                         </span>
                         <ChevronRight
                           size={11}
-                          style={{ color: "#475569" }}
+                          style={{ color: "var(--text-faint)" }}
                         />
                         <span
                           className="text-xs font-medium"
@@ -1561,7 +1561,7 @@ function SLADisplay({ deadline, breached }: { deadline: string; breached: boolea
   const label =
     diffD > 0 ? `${diffD}d remaining` : `${diffH}h remaining`;
   return (
-    <span className="text-xs" style={{ color: "#94a3b8" }}>
+    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>
       SLA: {label}
     </span>
   );
@@ -1588,7 +1588,7 @@ function ApplicationDetailInner({ id }: { id: string }) {
   // Fallback: if no data at all, redirect
   if (!app && !queueApp) {
     return (
-      <div className="p-8 text-center" style={{ color: "#64748b" }}>
+      <div className="p-8 text-center" style={{ color: "var(--text-muted)" }}>
         <p>Application not found.</p>
         <Link href="/dashboard" className="text-blue-400 hover:underline text-sm mt-2 inline-block">
           ← Back to Work Queue
@@ -1626,13 +1626,13 @@ function ApplicationDetailInner({ id }: { id: string }) {
       {/* Page header */}
       <div
         className="px-6 pt-5 pb-0 border-b"
-        style={{ borderColor: "#1e2a3a", background: "#0d1117" }}
+        style={{ borderColor: "var(--border)", background: "var(--bg-card)" }}
       >
         {/* Back + breadcrumb */}
         <Link
           href="/dashboard"
           className="inline-flex items-center gap-1.5 text-xs mb-3 hover:text-blue-400 transition-colors"
-          style={{ color: "#64748b" }}
+          style={{ color: "var(--text-muted)" }}
         >
           <ArrowLeft size={13} />
           Work Queue
@@ -1648,14 +1648,14 @@ function ApplicationDetailInner({ id }: { id: string }) {
               <WorkflowBadge status={workflowStatus} />
               {priorityBadge(priority)}
             </div>
-            <div className="flex items-center gap-4 flex-wrap text-xs" style={{ color: "#64748b" }}>
+            <div className="flex items-center gap-4 flex-wrap text-xs" style={{ color: "var(--text-muted)" }}>
               <span>
                 Broker:{" "}
-                <span style={{ color: "#94a3b8" }}>{brokerName}</span>
+                <span style={{ color: "var(--text-secondary)" }}>{brokerName}</span>
               </span>
               <span>
                 Assigned:{" "}
-                <span style={{ color: "#94a3b8" }}>{assignedTo}</span>
+                <span style={{ color: "var(--text-secondary)" }}>{assignedTo}</span>
               </span>
               <SLADisplay deadline={slaDeadline} breached={slaBreached} />
             </div>
@@ -1672,26 +1672,26 @@ function ApplicationDetailInner({ id }: { id: string }) {
             </button>
             <button
               className="px-3 py-1.5 rounded text-xs font-medium transition-colors hover:border-red-500/50 hover:text-red-400"
-              style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+              style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
             >
               <XCircle size={12} className="inline mr-1.5" />
               Decline
             </button>
             <button
-              className="px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-white/5"
-              style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+              className="px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5"
+              style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
             >
               Request Info
             </button>
             <button
-              className="px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-white/5"
-              style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+              className="px-3 py-1.5 rounded text-xs font-medium transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5"
+              style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
             >
               Assign
             </button>
             <button
               className="w-7 h-7 flex items-center justify-center rounded transition-colors hover:bg-white/10"
-              style={{ color: "#64748b", border: "1px solid #1e2a3a" }}
+              style={{ color: "var(--text-muted)", border: "1px solid var(--border)" }}
             >
               <MoreHorizontal size={14} />
             </button>
@@ -1738,8 +1738,8 @@ function ApplicationDetailInner({ id }: { id: string }) {
         <div
           className="w-72 flex-shrink-0 p-4 overflow-y-auto border-l"
           style={{
-            background: "#0a0e1a",
-            borderColor: "#1e2a3a",
+            background: "var(--bg-panel)",
+            borderColor: "var(--border)",
           }}
         >
           <RightPanel app={app} queueApp={queueApp} />
@@ -1764,7 +1764,7 @@ export default function ApplicationDetailPage({
         fallback={
           <div
             className="flex-1 flex items-center justify-center"
-            style={{ color: "#64748b" }}
+            style={{ color: "var(--text-muted)" }}
           >
             Loading…
           </div>

@@ -74,13 +74,13 @@ export default function RatesPage() {
     <BorrowerShell>
       <div className="p-8 max-w-6xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-white mb-1">Rate Comparison</h1>
-          <p className="text-sm" style={{ color: "#64748b" }}>Compare home loan rates from major Australian lenders</p>
+          <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Rate Comparison</h1>
+          <p className="text-sm" style={{ color: "var(--text-muted)" }}>Compare home loan rates from major Australian lenders</p>
         </div>
 
         {/* Info Banner */}
         <div
-          className="flex items-start gap-3 rounded-xl p-4 mb-6"
+          className="flex items-start gap-3 rounded p-4 mb-6"
           style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}
         >
           <Info size={15} style={{ color: "#93c5fd" }} className="flex-shrink-0 mt-0.5" />
@@ -93,12 +93,12 @@ export default function RatesPage() {
         {/* Controls */}
         <div className="flex items-center justify-between mb-5">
           {/* Purpose Toggle */}
-          <div className="flex rounded-lg p-1" style={{ background: "#0d1117", border: "1px solid #1e2a3a" }}>
+          <div className="flex rounded p-1" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             {(["owner", "investment"] as Purpose[]).map((p) => (
               <button
                 key={p}
                 onClick={() => setPurpose(p)}
-                className="px-4 py-1.5 rounded-md text-xs font-medium transition-all"
+                className="px-4 py-1.5 rounded text-xs font-medium transition-all"
                 style={{
                   background: purpose === p ? "#1e2a3a" : "transparent",
                   color: purpose === p ? "#e2e8f0" : "#64748b",
@@ -110,12 +110,12 @@ export default function RatesPage() {
           </div>
 
           {/* Rate Type Tabs */}
-          <div className="flex gap-1 rounded-lg p-1" style={{ background: "#0d1117", border: "1px solid #1e2a3a" }}>
+          <div className="flex gap-1 rounded p-1" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
             {(Object.keys(tabLabels) as RateType[]).map((t) => (
               <button
                 key={t}
                 onClick={() => setActiveTab(t)}
-                className="px-3 py-1.5 rounded-md text-xs font-medium transition-all"
+                className="px-3 py-1.5 rounded text-xs font-medium transition-all"
                 style={{
                   background: activeTab === t ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "transparent",
                   color: activeTab === t ? "white" : "#64748b",
@@ -128,16 +128,16 @@ export default function RatesPage() {
         </div>
 
         {/* Table */}
-        <div className="rounded-xl border overflow-hidden" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+        <div className="rounded border overflow-hidden" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
           <table className="w-full">
             <thead>
-              <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
-                <th className="text-left px-5 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Lender</th>
-                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>{tabLabels[activeTab]} Rate</th>
-                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Comparison Rate</th>
-                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Offset</th>
-                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Redraw</th>
-                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Extra Repay</th>
+              <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                <th className="text-left px-5 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Lender</th>
+                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>{tabLabels[activeTab]} Rate</th>
+                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Comparison Rate</th>
+                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Offset</th>
+                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Redraw</th>
+                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Extra Repay</th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
@@ -148,7 +148,7 @@ export default function RatesPage() {
                 return (
                   <tr
                     key={lender.name}
-                    className="transition-colors hover:bg-white/[0.02]"
+                    className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
                     style={{
                       borderBottom: i < sorted.length - 1 ? "1px solid #1e2a3a" : "none",
                       background: isLowest ? "rgba(16,185,129,0.04)" : undefined,
@@ -188,7 +188,7 @@ export default function RatesPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-right text-sm" style={{ color: "#64748b" }}>
+                    <td className="px-4 py-4 text-right text-sm" style={{ color: "var(--text-muted)" }}>
                       {(lender.comparisonRate + investmentOffset).toFixed(2)}%
                     </td>
                     <td className="px-4 py-4 text-center">
@@ -202,7 +202,7 @@ export default function RatesPage() {
                     </td>
                     <td className="px-4 py-4">
                       <button
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium transition-all hover:opacity-90"
+                        className="px-3 py-1.5 rounded text-xs font-medium transition-all hover:opacity-90"
                         style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)", color: "white" }}
                       >
                         Apply

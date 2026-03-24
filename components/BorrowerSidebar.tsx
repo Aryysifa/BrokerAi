@@ -12,8 +12,11 @@ import {
   ChevronRight,
   LogOut,
   Plus,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { useTheme } from "@/lib/theme-context";
 
 const navItems = [
   { href: "/borrower/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -27,6 +30,7 @@ export default function BorrowerSidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
   const handleLogout = () => {
     logout();
@@ -42,7 +46,7 @@ export default function BorrowerSidebar() {
       {/* Logo */}
       <div className="p-6 border-b" style={{ borderColor: "#1e2a3a" }}>
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+          <div className="w-9 h-9 rounded flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
             <Brain size={18} className="text-white" />
           </div>
           <div>
@@ -56,7 +60,7 @@ export default function BorrowerSidebar() {
       <div className="px-4 pt-5">
         <Link
           href="/borrower/applications/new"
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded text-sm font-medium text-white transition-all hover:opacity-90"
           style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
         >
           <Plus size={15} />
@@ -72,11 +76,12 @@ export default function BorrowerSidebar() {
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all group"
+              className="flex items-center gap-3 px-3 py-2.5 text-sm transition-all group"
               style={{
-                background: active ? "rgba(29,78,216,0.15)" : "transparent",
+                background: active ? "rgba(59,130,246,0.1)" : "transparent",
                 color: active ? "#93c5fd" : "#64748b",
-                border: active ? "1px solid rgba(29,78,216,0.25)" : "1px solid transparent",
+                borderLeft: active ? "2px solid #3b82f6" : "2px solid transparent",
+                borderRadius: 0,
               }}
             >
               <Icon size={16} />
@@ -100,11 +105,24 @@ export default function BorrowerSidebar() {
         </div>
         <button
           onClick={handleLogout}
-          className="mt-2 flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs transition-all hover:bg-red-500/10 hover:text-red-400"
+          className="mt-2 flex items-center gap-2 w-full px-3 py-2 rounded text-xs transition-all hover:bg-red-500/10 hover:text-red-400"
           style={{ color: "#475569" }}
         >
           <LogOut size={13} />
           Sign Out
+        </button>
+      </div>
+
+      {/* Settings */}
+      <div style={{ borderTop: "1px solid #1e2a3a", padding: "8px 12px" }}>
+        <p style={{ fontSize: "10px", fontWeight: 600, color: "#334155", textTransform: "uppercase", letterSpacing: "0.08em", padding: "4px 12px 8px" }}>Settings</p>
+        <button
+          onClick={toggleTheme}
+          style={{ display: "flex", alignItems: "center", gap: "8px", width: "100%", padding: "8px 12px", borderRadius: "4px", background: "transparent", color: "#64748b", fontSize: "13px", cursor: "pointer" }}
+          className="hover:bg-white/5 transition-colors"
+        >
+          {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          {theme === "dark" ? "Light Mode" : "Dark Mode"}
         </button>
       </div>
     </aside>

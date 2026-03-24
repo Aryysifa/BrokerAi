@@ -23,7 +23,7 @@ const riskBuckets = [
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-lg border p-3" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+      <div className="rounded border p-3" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
         <p className="text-xs font-medium text-white mb-2">{label}</p>
         {payload.map((p, i) => (
           <p key={i} className="text-xs" style={{ color: p.color }}>
@@ -41,8 +41,8 @@ export default function PortfolioPage() {
     <AppShell>
       <div className="p-8 max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white mb-1">Portfolio Performance</h1>
-          <p style={{ color: "#64748b" }} className="text-sm">Jul – Dec 2024 · AI-monitored portfolio health</p>
+          <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Portfolio Performance</h1>
+          <p style={{ color: "var(--text-muted)" }} className="text-sm">Jul – Dec 2024 · AI-monitored portfolio health</p>
         </div>
 
         {/* KPIs */}
@@ -53,14 +53,14 @@ export default function PortfolioPage() {
             { label: "Total Defaults", value: totalDefaults, icon: <AlertCircle size={16} />, color: "#ef4444", trend: "1.4% default rate", up: false },
             { label: "Net Default Rate", value: `${defaultRate}%`, icon: <TrendingDown size={16} />, color: "#f59e0b", trend: "-0.8% improving", up: true },
           ].map((k, i) => (
-            <div key={i} className="rounded-xl border p-5" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+            <div key={i} className="rounded border p-5" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs" style={{ color: "#64748b" }}>{k.label}</span>
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: `${k.color}20`, color: k.color }}>
+                <span className="text-xs" style={{ color: "var(--text-muted)" }}>{k.label}</span>
+                <div className="w-7 h-7 rounded flex items-center justify-center" style={{ background: `${k.color}20`, color: k.color }}>
                   {k.icon}
                 </div>
               </div>
-              <p className="text-2xl font-bold text-white">{k.value}</p>
+              <p className="text-2xl font-bold" style={{ color: "var(--text-primary)" }}>{k.value}</p>
               <p className="text-xs mt-1" style={{ color: k.up ? "#34d399" : "#f87171" }}>{k.trend}</p>
             </div>
           ))}
@@ -68,11 +68,11 @@ export default function PortfolioPage() {
 
         <div className="grid grid-cols-2 gap-6 mb-6">
           {/* Approvals vs Declines */}
-          <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-            <h2 className="text-sm font-semibold text-white mb-5">Approvals vs Declines</h2>
+          <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+            <h2 className="text-sm font-semibold  mb-5">Approvals vs Declines</h2>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={portfolioData} barGap={4}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e2a3a" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip content={<CustomTooltip />} />
@@ -83,8 +83,8 @@ export default function PortfolioPage() {
           </div>
 
           {/* Revenue Trend */}
-          <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-            <h2 className="text-sm font-semibold text-white mb-5">Revenue Trend</h2>
+          <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+            <h2 className="text-sm font-semibold  mb-5">Revenue Trend</h2>
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={portfolioData}>
                 <defs>
@@ -93,7 +93,7 @@ export default function PortfolioPage() {
                     <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e2a3a" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${(v / 1000000).toFixed(1)}M`} />
                 <Tooltip content={<CustomTooltip />} />
@@ -105,12 +105,12 @@ export default function PortfolioPage() {
 
         <div className="grid grid-cols-2 gap-6">
           {/* Defaults Over Time */}
-          <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-            <h2 className="text-sm font-semibold text-white mb-1">Default Trend</h2>
-            <p className="text-xs mb-5" style={{ color: "#64748b" }}>AI-driven criteria refinements reducing defaults</p>
+          <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+            <h2 className="text-sm font-semibold  mb-1">Default Trend</h2>
+            <p className="text-xs mb-5" style={{ color: "var(--text-muted)" }}>AI-driven criteria refinements reducing defaults</p>
             <ResponsiveContainer width="100%" height={180}>
               <LineChart data={portfolioData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e2a3a" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip content={<CustomTooltip />} />
@@ -120,14 +120,14 @@ export default function PortfolioPage() {
           </div>
 
           {/* Risk Distribution */}
-          <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-            <h2 className="text-sm font-semibold text-white mb-1">Risk Score Distribution</h2>
-            <p className="text-xs mb-5" style={{ color: "#64748b" }}>Current active portfolio breakdown</p>
+          <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+            <h2 className="text-sm font-semibold  mb-1">Risk Score Distribution</h2>
+            <p className="text-xs mb-5" style={{ color: "var(--text-muted)" }}>Current active portfolio breakdown</p>
             <div className="space-y-3">
               {riskBuckets.map((b) => (
                 <div key={b.bucket}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs" style={{ color: "#64748b" }}>{b.bucket} · {b.label}</span>
+                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>{b.bucket} · {b.label}</span>
                     <span className="text-xs font-medium text-white">{b.count} applications</span>
                   </div>
                   <div className="h-2 rounded-full" style={{ background: "#1e2a3a" }}>
@@ -142,8 +142,8 @@ export default function PortfolioPage() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t" style={{ borderColor: "#1e2a3a" }}>
-              <p className="text-xs" style={{ color: "#64748b" }}>
+            <div className="mt-4 pt-4 border-t" style={{ borderColor: "var(--border)" }}>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 Portfolio health: <span className="text-emerald-400 font-medium">Strong</span>
                 {" · "}{Math.round(((riskBuckets[0].count + riskBuckets[1].count) / mockApplications.length) * 100)}% of applications in low-moderate risk bands
               </p>

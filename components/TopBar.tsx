@@ -30,28 +30,28 @@ export default function TopBar() {
   return (
     <header
       className="h-12 flex items-center justify-between px-6 flex-shrink-0"
-      style={{ background: "#0d1117", borderBottom: "1px solid #1e2a3a" }}
+      style={{ background: "var(--bg-card)", borderBottom: "1px solid var(--border)" }}
     >
       {/* Left: Breadcrumb */}
-      <div className="flex items-center gap-1.5 text-xs" style={{ color: "#64748b" }}>
+      <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
         <span>Lender Portal</span>
-        <ChevronRight size={12} style={{ color: "#475569" }} />
-        <span className="text-white font-medium">{pageName}</span>
+        <ChevronRight size={12} style={{ color: "var(--text-faint)" }} />
+        <span style={{ color: "var(--text-primary)" }} className="font-medium">{pageName}</span>
       </div>
 
       {/* Right: actions */}
       <div className="flex items-center gap-1">
         <button
-          className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors hover:bg-white/5"
-          style={{ color: "#64748b" }}
+          className="w-8 h-8 flex items-center justify-center rounded transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+          style={{ color: "var(--text-muted)" }}
           aria-label="Search"
         >
           <Search size={15} />
         </button>
 
         <button
-          className="relative w-8 h-8 flex items-center justify-center rounded-lg transition-colors hover:bg-white/5"
-          style={{ color: "#64748b" }}
+          className="relative w-8 h-8 flex items-center justify-center rounded transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+          style={{ color: "var(--text-muted)" }}
           aria-label="Notifications"
         >
           <Bell size={15} />
@@ -63,7 +63,7 @@ export default function TopBar() {
           </span>
         </button>
 
-        <div className="w-px h-5 mx-2" style={{ background: "#1e2a3a" }} />
+        <div className="w-px h-5 mx-2" style={{ background: "var(--border)" }} />
 
         <div className="flex items-center gap-2">
           <div
@@ -72,7 +72,7 @@ export default function TopBar() {
           >
             {initials}
           </div>
-          <span className="text-xs font-medium text-white hidden sm:block">
+          <span className="text-xs font-medium hidden sm:block" style={{ color: "var(--text-primary)" }}>
             {user?.name ?? "Underwriter"}
           </span>
         </div>

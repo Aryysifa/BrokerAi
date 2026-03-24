@@ -46,7 +46,7 @@ interface TooltipProps {
 const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-lg border p-3" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+      <div className="rounded border p-3" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
         <p className="text-xs font-medium text-white mb-2">{label}</p>
         {payload.map((p, i) => (
           <p key={i} className="text-xs" style={{ color: p.color }}>
@@ -120,14 +120,14 @@ export default function ReportsPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-xl font-bold text-white">Reports</h1>
-            <p className="text-sm mt-0.5" style={{ color: "#64748b" }}>
+            <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Reports</h1>
+            <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
               Jul – Dec 2024 · Lending analytics and compliance reporting
             </p>
           </div>
           <button
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-80"
-            style={{ background: "#0d1117", border: "1px solid #1e2a3a", color: "#94a3b8" }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium transition-opacity hover:opacity-80"
+            style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}
           >
             <Download size={14} />
             Export
@@ -137,14 +137,14 @@ export default function ReportsPage() {
         <div className="flex gap-5">
           {/* Left nav */}
           <div
-            className="w-52 flex-shrink-0 rounded-xl border p-2 h-fit"
-            style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+            className="w-52 flex-shrink-0 rounded border p-2 h-fit"
+            style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
           >
             {REPORT_TABS.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveReport(tab.key)}
-                className="w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium transition-all mb-0.5"
+                className="w-full text-left px-3 py-2.5 rounded text-xs font-medium transition-all mb-0.5"
                 style={{
                   background: activeReport === tab.key ? "rgba(29,78,216,0.15)" : "transparent",
                   color: activeReport === tab.key ? "#93c5fd" : "#64748b",
@@ -172,10 +172,10 @@ export default function ReportsPage() {
                   ].map((k) => (
                     <div
                       key={k.label}
-                      className="rounded-lg border px-4 py-3"
-                      style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                      className="rounded border px-4 py-3"
+                      style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                     >
-                      <p className="text-xs mb-1" style={{ color: "#64748b" }}>{k.label}</p>
+                      <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{k.label}</p>
                       <p className="text-xl font-bold font-mono" style={{ color: k.color }}>{k.value}</p>
                     </div>
                   ))}
@@ -183,13 +183,13 @@ export default function ReportsPage() {
 
                 {/* Chart */}
                 <div
-                  className="rounded-xl border p-5"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border p-5"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <h3 className="text-sm font-semibold text-white mb-4">Lodgements vs Approvals vs Settlements</h3>
+                  <h3 className="text-sm font-semibold  mb-4">Lodgements vs Approvals vs Settlements</h3>
                   <ResponsiveContainer width="100%" height={220}>
                     <BarChart data={monthlyReportData} barGap={4}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e2a3a" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                       <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <YAxis tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <Tooltip content={<CustomTooltip />} />
@@ -202,17 +202,17 @@ export default function ReportsPage() {
 
                 {/* Data table */}
                 <div
-                  className="rounded-xl border"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <div className="px-4 py-3 border-b" style={{ borderColor: "#1e2a3a" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Monthly Breakdown</p>
+                  <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Monthly Breakdown</p>
                   </div>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
                         {["Month", "Lodgements", "Approvals", "Declines", "Settlements", "Volume", "Avg Loan", "Default Rate"].map((col) => (
-                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "#475569", fontSize: "10px" }}>
+                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                             {col}
                           </th>
                         ))}
@@ -220,20 +220,20 @@ export default function ReportsPage() {
                     </thead>
                     <tbody>
                       {monthlyReportData.map((row) => (
-                        <tr key={row.month} className="hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid #1a2233" }}>
-                          <td className="px-4 py-2.5 font-medium text-white">{row.month}</td>
+                        <tr key={row.month} className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid var(--border)" }}>
+                          <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{row.month}</td>
                           <td className="px-4 py-2.5" style={{ color: "#3b82f6" }}>{row.lodgements}</td>
                           <td className="px-4 py-2.5" style={{ color: "#10b981" }}>{row.approvals}</td>
                           <td className="px-4 py-2.5" style={{ color: "#ef4444" }}>{row.declines}</td>
                           <td className="px-4 py-2.5" style={{ color: "#8b5cf6" }}>{row.settlements}</td>
-                          <td className="px-4 py-2.5 font-medium text-white">{formatVolume(row.volume)}</td>
-                          <td className="px-4 py-2.5" style={{ color: "#94a3b8" }}>{formatCurrency(row.avgLoanSize)}</td>
+                          <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{formatVolume(row.volume)}</td>
+                          <td className="px-4 py-2.5" style={{ color: "var(--text-secondary)" }}>{formatCurrency(row.avgLoanSize)}</td>
                           <td className="px-4 py-2.5 font-mono" style={{ color: defaultRateColor(row.defaultRate) }}>{row.defaultRate}%</td>
                         </tr>
                       ))}
                       {/* Totals row */}
-                      <tr style={{ background: "#0a0e1a", borderTop: "1px solid #1e2a3a" }}>
-                        <td className="px-4 py-2.5 font-bold text-white">Total</td>
+                      <tr style={{ background: "var(--bg-panel)", borderTop: "1px solid var(--border)" }}>
+                        <td className="px-4 py-2.5 font-bold "style={{ color: "var(--text-primary)" }}>Total</td>
                         <td className="px-4 py-2.5 font-bold" style={{ color: "#3b82f6" }}>
                           {monthlyReportData.reduce((s, m) => s + m.lodgements, 0)}
                         </td>
@@ -246,8 +246,8 @@ export default function ReportsPage() {
                         <td className="px-4 py-2.5 font-bold" style={{ color: "#8b5cf6" }}>
                           {totalSettled}
                         </td>
-                        <td className="px-4 py-2.5 font-bold text-white">{formatVolume(totalVolume)}</td>
-                        <td className="px-4 py-2.5 font-bold" style={{ color: "#94a3b8" }}>
+                        <td className="px-4 py-2.5 font-bold "style={{ color: "var(--text-primary)" }}>{formatVolume(totalVolume)}</td>
+                        <td className="px-4 py-2.5 font-bold" style={{ color: "var(--text-secondary)" }}>
                           {formatCurrency(Math.round(monthlyReportData.reduce((s, m) => s + m.avgLoanSize, 0) / monthlyReportData.length))}
                         </td>
                         <td className="px-4 py-2.5 font-bold font-mono" style={{ color: "#f59e0b" }}>{avgDefaultRate}%</td>
@@ -263,10 +263,10 @@ export default function ReportsPage() {
               <div className="space-y-5">
                 {/* Area chart */}
                 <div
-                  className="rounded-xl border p-5"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border p-5"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <h3 className="text-sm font-semibold text-white mb-4">Monthly Volume Trend</h3>
+                  <h3 className="text-sm font-semibold  mb-4">Monthly Volume Trend</h3>
                   <ResponsiveContainer width="100%" height={220}>
                     <AreaChart data={monthlyReportData}>
                       <defs>
@@ -275,7 +275,7 @@ export default function ReportsPage() {
                           <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e2a3a" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                       <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 11 }} axisLine={false} tickLine={false} />
                       <YAxis
                         tick={{ fill: "#475569", fontSize: 11 }}
@@ -291,15 +291,15 @@ export default function ReportsPage() {
 
                 {/* Breakdown by loan type */}
                 <div
-                  className="rounded-xl border p-5"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border p-5"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <h3 className="text-sm font-semibold text-white mb-4">Breakdown by Loan Type</h3>
+                  <h3 className="text-sm font-semibold  mb-4">Breakdown by Loan Type</h3>
                   <div className="space-y-3">
                     {LOAN_TYPE_BREAKDOWN.map((item) => (
                       <div key={item.type}>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs" style={{ color: "#94a3b8" }}>{item.type}</span>
+                          <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{item.type}</span>
                           <span className="text-xs font-semibold" style={{ color: item.color }}>{item.pct}%</span>
                         </div>
                         <div className="h-2.5 rounded-full" style={{ background: "#1e2a3a" }}>
@@ -315,17 +315,17 @@ export default function ReportsPage() {
 
                 {/* Volume table */}
                 <div
-                  className="rounded-xl border"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <div className="px-4 py-3 border-b" style={{ borderColor: "#1e2a3a" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Volume by Month</p>
+                  <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Volume by Month</p>
                   </div>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
                         {["Month", "Lodgements", "Volume", "Avg Loan Size", "Settlements"].map((col) => (
-                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "#475569", fontSize: "10px" }}>
+                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                             {col}
                           </th>
                         ))}
@@ -333,11 +333,11 @@ export default function ReportsPage() {
                     </thead>
                     <tbody>
                       {monthlyReportData.map((row) => (
-                        <tr key={row.month} className="hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid #1a2233" }}>
-                          <td className="px-4 py-2.5 font-medium text-white">{row.month}</td>
+                        <tr key={row.month} className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid var(--border)" }}>
+                          <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{row.month}</td>
                           <td className="px-4 py-2.5" style={{ color: "#3b82f6" }}>{row.lodgements}</td>
-                          <td className="px-4 py-2.5 font-medium text-white">{formatVolume(row.volume)}</td>
-                          <td className="px-4 py-2.5" style={{ color: "#94a3b8" }}>{formatCurrency(row.avgLoanSize)}</td>
+                          <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{formatVolume(row.volume)}</td>
+                          <td className="px-4 py-2.5" style={{ color: "var(--text-secondary)" }}>{formatCurrency(row.avgLoanSize)}</td>
                           <td className="px-4 py-2.5" style={{ color: "#8b5cf6" }}>{row.settlements}</td>
                         </tr>
                       ))}
@@ -352,7 +352,7 @@ export default function ReportsPage() {
               <div className="space-y-5">
                 {/* AI Insight */}
                 <div
-                  className="rounded-xl border p-4 flex items-start gap-3"
+                  className="rounded border p-4 flex items-start gap-3"
                   style={{ background: "rgba(59,130,246,0.05)", borderColor: "rgba(59,130,246,0.3)" }}
                 >
                   <Brain size={16} style={{ color: "#3b82f6", flexShrink: 0, marginTop: 1 }} />
@@ -363,17 +363,17 @@ export default function ReportsPage() {
 
                 {/* Default table */}
                 <div
-                  className="rounded-xl border"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <div className="px-4 py-3 border-b" style={{ borderColor: "#1e2a3a" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Default Rate by Month</p>
+                  <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Default Rate by Month</p>
                   </div>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
                         {["Month", "Approvals", "Est. Defaults", "Default Rate", "Change vs Prior"].map((col) => (
-                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "#475569", fontSize: "10px" }}>
+                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                             {col}
                           </th>
                         ))}
@@ -381,8 +381,8 @@ export default function ReportsPage() {
                     </thead>
                     <tbody>
                       {defaultArrearsData.map((row, i) => (
-                        <tr key={row.month} className="hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid #1a2233" }}>
-                          <td className="px-4 py-2.5 font-medium text-white">{row.month}</td>
+                        <tr key={row.month} className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors" style={{ borderBottom: "1px solid var(--border)" }}>
+                          <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{row.month}</td>
                           <td className="px-4 py-2.5" style={{ color: "#10b981" }}>{row.approvals}</td>
                           <td className="px-4 py-2.5 font-mono" style={{ color: "#ef4444" }}>{row.defaults}</td>
                           <td className="px-4 py-2.5 font-mono font-bold" style={{ color: defaultRateColor(row.defaultRate) }}>
@@ -390,13 +390,13 @@ export default function ReportsPage() {
                           </td>
                           <td className="px-4 py-2.5 font-mono">
                             {i === 0 ? (
-                              <span style={{ color: "#64748b" }}>—</span>
+                              <span style={{ color: "var(--text-muted)" }}>—</span>
                             ) : row.change < 0 ? (
                               <span style={{ color: "#10b981" }}>{row.change}%</span>
                             ) : row.change > 0 ? (
                               <span style={{ color: "#ef4444" }}>+{row.change}%</span>
                             ) : (
-                              <span style={{ color: "#64748b" }}>0%</span>
+                              <span style={{ color: "var(--text-muted)" }}>0%</span>
                             )}
                           </td>
                         </tr>
@@ -407,20 +407,20 @@ export default function ReportsPage() {
 
                 {/* Arrears buckets */}
                 <div
-                  className="rounded-xl border p-5"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border p-5"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <h3 className="text-sm font-semibold text-white mb-4">Current Arrears Buckets</h3>
+                  <h3 className="text-sm font-semibold  mb-4">Current Arrears Buckets</h3>
                   <div className="grid grid-cols-3 gap-3">
                     {ARREARS_BUCKETS.map((bucket) => (
                       <div
                         key={bucket.bucket}
-                        className="rounded-lg border p-3 text-center"
-                        style={{ background: "#0a0e1a", borderColor: `${bucket.color}30` }}
+                        className="rounded border p-3 text-center"
+                        style={{ background: "var(--bg-panel)", borderColor: `${bucket.color}30` }}
                       >
-                        <p className="text-xs mb-1" style={{ color: "#64748b" }}>{bucket.bucket}</p>
+                        <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{bucket.bucket}</p>
                         <p className="text-3xl font-bold" style={{ color: bucket.color }}>{bucket.count}</p>
-                        <p className="text-xs mt-1" style={{ color: "#475569" }}>loans</p>
+                        <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>loans</p>
                       </div>
                     ))}
                   </div>
@@ -432,18 +432,18 @@ export default function ReportsPage() {
             {activeReport === "broker_performance" && (
               <div className="space-y-5">
                 <div
-                  className="rounded-xl border"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: "#1e2a3a" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Broker Leaderboard</p>
-                    <p className="text-xs" style={{ color: "#64748b" }}>Sorted by settled volume</p>
+                  <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: "var(--border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Broker Leaderboard</p>
+                    <p className="text-xs" style={{ color: "var(--text-muted)" }}>Sorted by settled volume</p>
                   </div>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
                         {["Broker", "Company", "Tier", "Lodged", "Approval %", "Default Rate", "Volume", "Turnaround"].map((col) => (
-                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "#475569", fontSize: "10px" }}>
+                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                             {col}
                           </th>
                         ))}
@@ -460,19 +460,19 @@ export default function ReportsPage() {
                           return (
                             <tr
                               key={broker.id}
-                              className="hover:bg-white/5 transition-colors"
+                              className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
                               style={{
-                                borderBottom: "1px solid #1a2233",
+                                borderBottom: "1px solid var(--border)",
                                 background: isTop ? "rgba(6,182,212,0.04)" : "transparent",
                               }}
                             >
                               <td className="px-4 py-2.5">
                                 <div className="flex items-center gap-2">
                                   {isTop && <span className="text-xs" style={{ color: "#06b6d4" }}>★</span>}
-                                  <span className="font-medium text-white">{broker.name}</span>
+                                  <span className="font-medium" style={{ color: "var(--text-primary)" }}>{broker.name}</span>
                                 </div>
                               </td>
-                              <td className="px-4 py-2.5" style={{ color: "#64748b" }}>{broker.company}</td>
+                              <td className="px-4 py-2.5" style={{ color: "var(--text-muted)" }}>{broker.company}</td>
                               <td className="px-4 py-2.5">
                                 <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${tierColors[broker.tier]}`}>
                                   {broker.tier}
@@ -485,10 +485,10 @@ export default function ReportsPage() {
                               <td className="px-4 py-2.5 font-mono" style={{ color: broker.defaultRate < 1.5 ? "#10b981" : broker.defaultRate < 3 ? "#f59e0b" : "#ef4444" }}>
                                 {broker.defaultRate.toFixed(1)}%
                               </td>
-                              <td className="px-4 py-2.5 font-medium text-white">
+                              <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>
                                 {formatVolume(broker.totalVolume)}
                               </td>
-                              <td className="px-4 py-2.5 font-mono text-white">
+                              <td className="px-4 py-2.5 font-mono "style={{ color: "var(--text-primary)" }}>
                                 {broker.avgTurnaroundDays}d
                               </td>
                             </tr>
@@ -504,17 +504,17 @@ export default function ReportsPage() {
             {activeReport === "compliance" && (
               <div className="space-y-5">
                 <div
-                  className="rounded-xl border"
-                  style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+                  className="rounded border"
+                  style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
                 >
-                  <div className="px-4 py-3 border-b" style={{ borderColor: "#1e2a3a" }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Compliance Register</p>
+                  <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Compliance Register</p>
                   </div>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                      <tr style={{ borderBottom: "1px solid var(--border)" }}>
                         {["Requirement", "Status", "Last Reviewed", "Next Review", "Owner"].map((col) => (
-                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "#475569", fontSize: "10px" }}>
+                          <th key={col} className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                             {col}
                           </th>
                         ))}
@@ -530,11 +530,11 @@ export default function ReportsPage() {
                         return (
                           <tr
                             key={i}
-                            className="hover:bg-white/5 transition-colors"
-                            style={{ borderBottom: "1px solid #1a2233" }}
+                            className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                            style={{ borderBottom: "1px solid var(--border)" }}
                           >
                             <td className="px-4 py-3">
-                              <span className="font-medium text-white">{item.req}</span>
+                              <span className="font-medium" style={{ color: "var(--text-primary)" }}>{item.req}</span>
                             </td>
                             <td className="px-4 py-3">
                               <span
@@ -545,9 +545,9 @@ export default function ReportsPage() {
                                 {item.status}
                               </span>
                             </td>
-                            <td className="px-4 py-3" style={{ color: "#64748b" }}>{item.lastReviewed}</td>
-                            <td className="px-4 py-3" style={{ color: "#94a3b8" }}>{item.nextReview}</td>
-                            <td className="px-4 py-3" style={{ color: "#64748b" }}>{item.owner}</td>
+                            <td className="px-4 py-3" style={{ color: "var(--text-muted)" }}>{item.lastReviewed}</td>
+                            <td className="px-4 py-3" style={{ color: "var(--text-secondary)" }}>{item.nextReview}</td>
+                            <td className="px-4 py-3" style={{ color: "var(--text-muted)" }}>{item.owner}</td>
                           </tr>
                         );
                       })}

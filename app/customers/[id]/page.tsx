@@ -47,7 +47,7 @@ function creditScoreColor(score: number): string {
 function TrendIcon({ trend }: { trend: CustomerProfile["creditScoreTrend"] }) {
   if (trend === "improving") return <TrendingUp size={12} style={{ color: "#10b981" }} />;
   if (trend === "declining") return <TrendingDown size={12} style={{ color: "#ef4444" }} />;
-  return <Minus size={12} style={{ color: "#64748b" }} />;
+  return <Minus size={12} style={{ color: "var(--text-muted)" }} />;
 }
 
 function trendColor(trend: CustomerProfile["creditScoreTrend"]): string {
@@ -138,7 +138,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
         <Link
           href="/customers"
           className="inline-flex items-center gap-1.5 text-xs mb-4 transition-colors hover:opacity-80"
-          style={{ color: "#64748b" }}
+          style={{ color: "var(--text-muted)" }}
         >
           <ArrowLeft size={13} />
           Back to Customers
@@ -146,8 +146,8 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
         {/* Header card */}
         <div
-          className="rounded-xl border p-5 mb-5"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-5 mb-5"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
@@ -159,7 +159,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="text-xl font-bold text-white">
+                  <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
                     {cust.firstName} {cust.lastName}
                   </h1>
                   <span
@@ -174,7 +174,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                     {cust.creditScore}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: "#64748b" }}>
+                <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: "var(--text-muted)" }}>
                   <span className="flex items-center gap-1"><Mail size={11} />{cust.email}</span>
                   <span className="flex items-center gap-1"><Phone size={11} />{cust.phone}</span>
                   <span className="flex items-center gap-1"><Calendar size={11} />{cust.dateOfBirth}</span>
@@ -185,15 +185,15 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
             <div className="flex items-center gap-2">
               <Link
                 href={`/applications`}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-white transition-opacity hover:opacity-80"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium text-white transition-opacity hover:opacity-80"
                 style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
               >
                 <FileText size={12} />
                 New Application
               </Link>
               <button
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-opacity hover:opacity-80"
-                style={{ background: "#0a0e1a", border: "1px solid #1e2a3a", color: "#94a3b8" }}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-opacity hover:opacity-80"
+                style={{ background: "var(--bg-panel)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}
               >
                 <User size={12} />
                 Edit Profile
@@ -207,7 +207,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
           {/* Main content */}
           <div className="flex-1 min-w-0">
             {/* Tabs */}
-            <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "#1e2a3a" }}>
+            <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "var(--border)" }}>
               {tabs.map((tab) => (
                 <Link
                   key={tab.key}
@@ -225,14 +225,14 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
             <div
               className="rounded-b-xl border border-t-0 p-5"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
               {/* ── Overview Tab ── */}
               {activeTab === "overview" && (
                 <div className="space-y-5">
                   {/* Financial Snapshot */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Financial Snapshot</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Financial Snapshot</p>
                     <div className="grid grid-cols-3 gap-3">
                       {[
                         { label: "Annual Income", value: formatCurrency(cust.annualIncome), color: "#10b981" },
@@ -241,10 +241,10 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                       ].map((item) => (
                         <div
                           key={item.label}
-                          className="rounded-lg border p-3"
-                          style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                          className="rounded border p-3"
+                          style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                         >
-                          <p className="text-xs mb-1" style={{ color: "#64748b" }}>{item.label}</p>
+                          <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{item.label}</p>
                           <p className="text-xl font-bold font-mono" style={{ color: item.color }}>{item.value}</p>
                         </div>
                       ))}
@@ -253,28 +253,28 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
                   {/* Employment Details */}
                   <div
-                    className="rounded-lg border p-4"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border p-4"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Employment Details</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Employment Details</p>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Employer</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Employer</p>
                         <p className="text-sm font-medium text-white flex items-center gap-1.5">
                           <Building2 size={12} style={{ color: "#3b82f6" }} />
                           {cust.employerName}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Employment Type</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Employment Type</p>
                         <p className="text-sm font-medium text-white">{cust.employmentType}</p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Estimated Tenure</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Estimated Tenure</p>
                         <p className="text-sm font-medium text-white">5 years</p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Current Address</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Current Address</p>
                         <p className="text-sm font-medium text-white">{cust.address}</p>
                       </div>
                     </div>
@@ -282,11 +282,11 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
                   {/* Credit Score Trend */}
                   <div
-                    className="rounded-lg border p-4"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border p-4"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Credit Score Trend</p>
+                      <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Credit Score Trend</p>
                       <span className="text-xs flex items-center gap-1" style={{ color: trendColor(cust.creditScoreTrend) }}>
                         <TrendIcon trend={cust.creditScoreTrend} />
                         {cust.creditScoreTrend.charAt(0).toUpperCase() + cust.creditScoreTrend.slice(1)}
@@ -297,7 +297,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                         const heightPct = ((score - minScore) / range) * 60 + 20;
                         return (
                           <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                            <span className="text-xs font-mono" style={{ color: "#64748b", fontSize: "9px" }}>{score}</span>
+                            <span className="text-xs font-mono" style={{ color: "var(--text-muted)", fontSize: "9px" }}>{score}</span>
                             <div
                               className="w-full rounded-t"
                               style={{
@@ -308,7 +308,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                                 minHeight: "8px",
                               }}
                             />
-                            <span className="text-xs" style={{ color: "#475569", fontSize: "9px" }}>{MONTHS[i]}</span>
+                            <span className="text-xs" style={{ color: "var(--text-faint)", fontSize: "9px" }}>{MONTHS[i]}</span>
                           </div>
                         );
                       })}
@@ -323,18 +323,18 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                   {custApps.length === 0 ? (
                     <div className="text-center py-12">
                       <FileText size={32} className="mx-auto mb-3" style={{ color: "#334155" }} />
-                      <p className="text-sm font-medium" style={{ color: "#64748b" }}>No applications on file</p>
-                      <p className="text-xs mt-1" style={{ color: "#475569" }}>Create a new application to get started.</p>
+                      <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>No applications on file</p>
+                      <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>Create a new application to get started.</p>
                     </div>
                   ) : (
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                        <tr style={{ borderBottom: "1px solid var(--border)" }}>
                           {["ID", "Amount", "Type", "Status", "Submitted", "Actions"].map((col) => (
                             <th
                               key={col}
                               className="pb-2 text-left font-semibold uppercase tracking-wider"
-                              style={{ color: "#475569", fontSize: "10px" }}
+                              style={{ color: "var(--text-faint)", fontSize: "10px" }}
                             >
                               {col}
                             </th>
@@ -347,14 +347,14 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                           return (
                             <tr
                               key={app.id}
-                              className="hover:bg-white/5 transition-colors"
-                              style={{ borderBottom: "1px solid #1a2233" }}
+                              className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                              style={{ borderBottom: "1px solid var(--border)" }}
                             >
                               <td className="py-2.5 pr-3">
                                 <span className="font-mono font-semibold" style={{ color: "#3b82f6" }}>{app.id}</span>
                               </td>
-                              <td className="py-2.5 pr-3 font-medium text-white">{formatCurrency(app.loanAmount)}</td>
-                              <td className="py-2.5 pr-3 capitalize" style={{ color: "#94a3b8" }}>{app.loanType}</td>
+                              <td className="py-2.5 pr-3 font-medium "style={{ color: "var(--text-primary)" }}>{formatCurrency(app.loanAmount)}</td>
+                              <td className="py-2.5 pr-3 capitalize" style={{ color: "var(--text-secondary)" }}>{app.loanType}</td>
                               <td className="py-2.5 pr-3">
                                 {queueItem ? (
                                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${workflowStatusColors[queueItem.workflowStatus]}`}>
@@ -366,7 +366,7 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                                   </span>
                                 )}
                               </td>
-                              <td className="py-2.5 pr-3" style={{ color: "#64748b" }}>{app.submittedAt}</td>
+                              <td className="py-2.5 pr-3" style={{ color: "var(--text-muted)" }}>{app.submittedAt}</td>
                               <td className="py-2.5">
                                 <Link
                                   href={`/applications/${app.id}`}
@@ -389,19 +389,19 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
               {/* ── Documents Tab ── */}
               {activeTab === "documents" && (
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Customer Documents</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Customer Documents</p>
                   {MOCK_DOCS.map((doc, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-between px-3 py-2.5 rounded-lg border"
-                      style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                      className="flex items-center justify-between px-3 py-2.5 rounded border"
+                      style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                     >
                       <div className="flex items-center gap-2.5">
                         <FileText size={13} style={{ color: doc.status === "verified" ? "#10b981" : "#f59e0b" }} />
                         <span className="text-xs text-white">{doc.name}</span>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-xs" style={{ color: "#64748b" }}>{doc.date}</span>
+                        <span className="text-xs" style={{ color: "var(--text-muted)" }}>{doc.date}</span>
                         <span
                           className="text-xs px-2 py-0.5 rounded-full font-medium capitalize"
                           style={{
@@ -420,16 +420,16 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
               {/* ── Notes Tab ── */}
               {activeTab === "notes" && (
                 <div className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Notes Feed</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Notes Feed</p>
                   {notes.length === 0 ? (
-                    <p className="text-xs text-center py-8" style={{ color: "#64748b" }}>No notes on file.</p>
+                    <p className="text-xs text-center py-8" style={{ color: "var(--text-muted)" }}>No notes on file.</p>
                   ) : (
                     notes.map((note, i) => (
                       <div
                         key={i}
-                        className="rounded-lg border p-3"
+                        className="rounded border p-3"
                         style={{
-                          background: "#0a0e1a",
+                          background: "var(--bg-panel)",
                           borderColor: note.internal ? "rgba(59,130,246,0.25)" : "#1e2a3a",
                           borderLeft: note.internal ? "3px solid #3b82f6" : "3px solid #1e2a3a",
                         }}
@@ -437,8 +437,8 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                         <div className="flex items-center justify-between mb-1.5">
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-semibold text-white">{note.author}</span>
-                            <span className="text-xs" style={{ color: "#64748b" }}>·</span>
-                            <span className="text-xs" style={{ color: "#64748b" }}>{note.role}</span>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>·</span>
+                            <span className="text-xs" style={{ color: "var(--text-muted)" }}>{note.role}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             {note.internal && (
@@ -446,10 +446,10 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                                 Internal
                               </span>
                             )}
-                            <span className="text-xs" style={{ color: "#475569" }}>{note.date}</span>
+                            <span className="text-xs" style={{ color: "var(--text-faint)" }}>{note.date}</span>
                           </div>
                         </div>
-                        <p className="text-xs leading-relaxed" style={{ color: "#94a3b8" }}>{note.content}</p>
+                        <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{note.content}</p>
                       </div>
                     ))
                   )}
@@ -462,36 +462,36 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
           <div className="w-72 flex-shrink-0 space-y-4">
             {/* Quick Stats */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Quick Stats</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Quick Stats</p>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Credit Score</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Credit Score</span>
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold font-mono text-sm" style={{ color: creditScoreColor(cust.creditScore) }}>{cust.creditScore}</span>
                     <TrendIcon trend={cust.creditScoreTrend} />
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Annual Income</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Annual Income</span>
                   <span className="text-xs font-medium text-white">{formatCurrency(cust.annualIncome)}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Active Loans</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Active Loans</span>
                   <span className="text-xs font-bold" style={{ color: cust.activeLoans > 0 ? "#3b82f6" : "#64748b" }}>
                     {cust.activeLoans}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Total Borrowed</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Total Borrowed</span>
                   <span className="text-xs font-medium text-white">
                     {cust.totalBorrowed > 0 ? formatCurrency(cust.totalBorrowed) : "—"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "#1e2a3a" }}>
-                  <span className="text-xs" style={{ color: "#64748b" }}>Default History</span>
+                <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "var(--border)" }}>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Default History</span>
                   {cust.defaultHistory ? (
                     <span className="inline-flex items-center gap-1 text-xs font-medium" style={{ color: "#ef4444" }}>
                       <AlertTriangle size={11} />
@@ -506,10 +506,10 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
             {/* Relationship Manager */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Relationship Manager</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Relationship Manager</p>
               {cust.relationshipManager ? (
                 <div className="flex items-center gap-2.5">
                   <div
@@ -520,15 +520,15 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
                   </div>
                   <div>
                     <p className="text-xs font-medium text-white">{cust.relationshipManager}</p>
-                    <p className="text-xs" style={{ color: "#64748b" }}>Senior Underwriter</p>
+                    <p className="text-xs" style={{ color: "var(--text-muted)" }}>Senior Underwriter</p>
                   </div>
                 </div>
               ) : (
                 <p className="text-xs" style={{ color: "#f59e0b" }}>Unassigned</p>
               )}
               <button
-                className="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-opacity hover:opacity-80"
-                style={{ background: "#0a0e1a", border: "1px solid #1e2a3a", color: "#94a3b8" }}
+                className="mt-3 w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded text-xs font-medium transition-opacity hover:opacity-80"
+                style={{ background: "var(--bg-panel)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}
               >
                 <MessageSquare size={12} />
                 Send Message
@@ -537,27 +537,27 @@ function CustomerProfileContent({ customerId }: { customerId: string }) {
 
             {/* Risk Summary */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Risk Summary</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Risk Summary</p>
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Segment</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Segment</span>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${segmentColors[cust.segment]}`}>
                     {cust.segment}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Employment</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Employment</span>
                   <span className="text-xs text-white">{cust.employmentType}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Onboarded</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Onboarded</span>
                   <span className="text-xs text-white">{cust.onboardedAt}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Customer ID</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Customer ID</span>
                   <span className="text-xs font-mono" style={{ color: "#3b82f6" }}>{cust.id}</span>
                 </div>
               </div>

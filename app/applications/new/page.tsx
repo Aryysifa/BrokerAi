@@ -63,27 +63,27 @@ export default function NewApplicationPage() {
   ];
 
   const inputCls = "w-full px-3 py-2.5 rounded-lg text-sm border outline-none focus:border-blue-500 transition-colors";
-  const inputStyle = { background: "#0a0e1a", borderColor: "#1e2a3a", color: "#e2e8f0" };
+  const inputStyle = { background: "var(--bg-panel)", borderColor: "var(--border)", color: "var(--text-primary)" };
   const labelCls = "block text-xs font-medium mb-1.5";
-  const labelStyle = { color: "#94a3b8" };
+  const labelStyle = { color: "var(--text-secondary)" };
 
   if (submitted) {
     return (
       <AppShell>
         <div className="p-8 max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[70vh]">
-          <div className="rounded-2xl border p-10 text-center" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+          <div className="rounded border p-10 text-center" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
             <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(16,185,129,0.15)" }}>
               <CheckCircle2 size={32} className="text-emerald-400" />
             </div>
             <h2 className="text-2xl font-bold text-white mb-2">Application Submitted</h2>
-            <p className="text-sm mb-1" style={{ color: "#64748b" }}>Application ID: <span className="font-mono text-blue-400">APP-2024-007</span></p>
-            <p className="text-sm mb-6" style={{ color: "#64748b" }}>The AI engine is now processing {form.firstName}&apos;s application. Initial assessment typically completes within 2–5 minutes.</p>
-            <div className="rounded-lg p-4 mb-6 text-left" style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}>
+            <p className="text-sm mb-1" style={{ color: "var(--text-muted)" }}>Application ID: <span className="font-mono text-blue-400">APP-2024-007</span></p>
+            <p className="text-sm mb-6" style={{ color: "var(--text-muted)" }}>The AI engine is now processing {form.firstName}&apos;s application. Initial assessment typically completes within 2–5 minutes.</p>
+            <div className="rounded p-4 mb-6 text-left" style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}>
               <div className="flex items-center gap-2 mb-2">
                 <Brain size={14} style={{ color: "#a78bfa" }} />
                 <p className="text-xs font-medium" style={{ color: "#a78bfa" }}>AI is analyzing</p>
               </div>
-              <ul className="space-y-1 text-xs" style={{ color: "#64748b" }}>
+              <ul className="space-y-1 text-xs" style={{ color: "var(--text-muted)" }}>
                 <li>· Credit risk modeling (PD, LGD, EAD)</li>
                 <li>· Income verification & employment assessment</li>
                 <li>· Property valuation cross-reference</li>
@@ -91,10 +91,10 @@ export default function NewApplicationPage() {
               </ul>
             </div>
             <div className="flex gap-3">
-              <Link href="/applications" className="flex-1 py-2.5 rounded-lg text-sm text-center border transition-all hover:border-blue-500/50" style={{ borderColor: "#1e2a3a", color: "#64748b" }}>
+              <Link href="/applications" className="flex-1 py-2.5 rounded text-sm text-center border transition-all hover:border-blue-500/50" style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}>
                 View All Applications
               </Link>
-              <Link href="/dashboard" className="flex-1 py-2.5 rounded-lg text-sm text-center font-medium text-white" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+              <Link href="/dashboard" className="flex-1 py-2.5 rounded text-sm text-center font-medium text-white" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
                 Dashboard
               </Link>
             </div>
@@ -107,13 +107,13 @@ export default function NewApplicationPage() {
   return (
     <AppShell>
       <div className="p-8 max-w-3xl mx-auto">
-        <Link href="/applications" className="inline-flex items-center gap-2 text-sm mb-6 hover:text-blue-400 transition-colors" style={{ color: "#64748b" }}>
+        <Link href="/applications" className="inline-flex items-center gap-2 text-sm mb-6 hover:text-blue-400 transition-colors" style={{ color: "var(--text-muted)" }}>
           <ArrowLeft size={14} />
           Back to Applications
         </Link>
 
         <h1 className="text-2xl font-bold text-white mb-1">New Application</h1>
-        <p className="text-sm mb-8" style={{ color: "#64748b" }}>AI-powered assessment · Results in minutes</p>
+        <p className="text-sm mb-8" style={{ color: "var(--text-muted)" }}>AI-powered assessment · Results in minutes</p>
 
         {/* Step Indicator */}
         <div className="flex items-center gap-2 mb-8">
@@ -138,7 +138,7 @@ export default function NewApplicationPage() {
           ))}
         </div>
 
-        <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+        <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
           {/* Step 1: Applicant */}
           {step === 1 && (
             <div>
@@ -187,7 +187,7 @@ export default function NewApplicationPage() {
                 </div>
               </div>
               {dti && (
-                <div className="mt-4 p-3 rounded-lg" style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}>
+                <div className="mt-4 p-3 rounded" style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}>
                   <p className="text-xs" style={{ color: "#93c5fd" }}>
                     Debt-to-Income Ratio: <strong>{dti}%</strong>
                     {parseFloat(dti) > 43 && <span className="text-yellow-400"> · Above preferred threshold of 43%</span>}
@@ -232,7 +232,7 @@ export default function NewApplicationPage() {
                 </div>
               </div>
               {lvr && (
-                <div className="mt-4 p-3 rounded-lg" style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}>
+                <div className="mt-4 p-3 rounded" style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}>
                   <p className="text-xs" style={{ color: "#93c5fd" }}>
                     LVR: <strong>{lvr}%</strong>
                     {parseFloat(lvr) > 90 && <span className="text-red-400"> · LMI required · High risk threshold</span>}
@@ -259,18 +259,18 @@ export default function NewApplicationPage() {
                   { label: "LVR", value: lvr ? `${lvr}%` : "—" },
                   { label: "Loan Type", value: form.loanType.charAt(0).toUpperCase() + form.loanType.slice(1) },
                 ].map((item, i) => (
-                  <div key={i} className="rounded-lg p-3 border" style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}>
-                    <p className="text-xs mb-1" style={{ color: "#64748b" }}>{item.label}</p>
+                  <div key={i} className="rounded p-3 border" style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}>
+                    <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{item.label}</p>
                     <p className="text-sm font-medium text-white">{item.value || "—"}</p>
                   </div>
                 ))}
               </div>
-              <div className="rounded-lg p-4" style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}>
+              <div className="rounded p-4" style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)" }}>
                 <div className="flex items-center gap-2 mb-2">
                   <Brain size={14} style={{ color: "#a78bfa" }} />
                   <p className="text-xs font-medium" style={{ color: "#a78bfa" }}>AI Assessment will include</p>
                 </div>
-                <ul className="text-xs space-y-1" style={{ color: "#64748b" }}>
+                <ul className="text-xs space-y-1" style={{ color: "var(--text-muted)" }}>
                   <li>· Probability of Default (PD) calculation using portfolio-trained model</li>
                   <li>· Loss Given Default (LGD) and Exposure at Default (EAD) metrics</li>
                   <li>· Explainable decision with full audit trail</li>
@@ -281,19 +281,19 @@ export default function NewApplicationPage() {
           )}
 
           {/* Navigation */}
-          <div className="flex items-center justify-between mt-6 pt-5 border-t" style={{ borderColor: "#1e2a3a" }}>
+          <div className="flex items-center justify-between mt-6 pt-5 border-t" style={{ borderColor: "var(--border)" }}>
             <button
               onClick={() => setStep(s => (s - 1) as Step)}
               disabled={step === 1}
-              className="px-4 py-2 rounded-lg text-sm border transition-all disabled:opacity-40"
-              style={{ borderColor: "#1e2a3a", color: "#64748b" }}
+              className="px-4 py-2 rounded text-sm border transition-all disabled:opacity-40"
+              style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
             >
               Back
             </button>
             {step < 4 ? (
               <button
                 onClick={() => setStep(s => (s + 1) as Step)}
-                className="px-5 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+                className="px-5 py-2 rounded text-sm font-medium text-white transition-all hover:opacity-90"
                 style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
               >
                 Continue →
@@ -302,7 +302,7 @@ export default function NewApplicationPage() {
               <button
                 onClick={handleSubmit}
                 disabled={assessing}
-                className="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90 disabled:opacity-70"
+                className="flex items-center gap-2 px-5 py-2 rounded text-sm font-medium text-white transition-all hover:opacity-90 disabled:opacity-70"
                 style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
               >
                 {assessing ? (

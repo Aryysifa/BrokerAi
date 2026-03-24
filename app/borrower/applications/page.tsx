@@ -38,12 +38,12 @@ export default function BorrowerApplicationsPage() {
       <div className="p-8 max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-white mb-1">My Applications</h1>
-            <p className="text-sm" style={{ color: "#64748b" }}>Track the status of your mortgage applications</p>
+            <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>My Applications</h1>
+            <p className="text-sm" style={{ color: "var(--text-muted)" }}>Track the status of your mortgage applications</p>
           </div>
           <Link
             href="/borrower/applications/new"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+            className="flex items-center gap-2 px-4 py-2.5 rounded text-sm font-medium text-white transition-all hover:opacity-90"
             style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
           >
             <Plus size={15} />
@@ -58,26 +58,26 @@ export default function BorrowerApplicationsPage() {
             { label: "Approved", value: approved, color: "#10b981" },
             { label: "In Review", value: inReview, color: "#f59e0b" },
           ].map((s) => (
-            <div key={s.label} className="rounded-xl border p-5" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-              <p className="text-xs mb-2" style={{ color: "#64748b" }}>{s.label}</p>
+            <div key={s.label} className="rounded border p-5" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+              <p className="text-xs mb-2" style={{ color: "var(--text-muted)" }}>{s.label}</p>
               <p className="text-3xl font-bold" style={{ color: s.color }}>{s.value}</p>
             </div>
           ))}
         </div>
 
         {/* Table */}
-        <div className="rounded-xl border overflow-hidden" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-          <div className="px-5 py-4 border-b" style={{ borderColor: "#1e2a3a" }}>
+        <div className="rounded border overflow-hidden" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+          <div className="px-5 py-4 border-b" style={{ borderColor: "var(--border)" }}>
             <h2 className="font-semibold text-white text-sm">Applications</h2>
           </div>
           <table className="w-full">
             <thead>
-              <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
-                <th className="text-left px-5 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Application ID</th>
-                <th className="text-left px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Property</th>
-                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Loan Amount</th>
-                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Status</th>
-                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "#64748b" }}>Submitted</th>
+              <tr style={{ borderBottom: "1px solid var(--border)" }}>
+                <th className="text-left px-5 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Application ID</th>
+                <th className="text-left px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Property</th>
+                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Loan Amount</th>
+                <th className="text-center px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Status</th>
+                <th className="text-right px-4 py-3 text-xs font-medium" style={{ color: "var(--text-muted)" }}>Submitted</th>
                 <th className="px-4 py-3" />
               </tr>
             </thead>
@@ -88,18 +88,18 @@ export default function BorrowerApplicationsPage() {
                 return (
                   <tr
                     key={app.id}
-                    className="transition-colors hover:bg-white/[0.02]"
+                    className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
                     style={{ borderBottom: i < myApplications.length - 1 ? "1px solid #1e2a3a" : "none" }}
                   >
                     <td className="px-5 py-4">
                       <p className="text-sm font-mono font-medium text-blue-400">{app.id}</p>
-                      <p className="text-xs mt-0.5" style={{ color: "#475569" }}>{app.type}</p>
+                      <p className="text-xs mt-0.5" style={{ color: "var(--text-faint)" }}>{app.type}</p>
                     </td>
                     <td className="px-4 py-4">
                       <p className="text-sm text-white">{app.address}</p>
                     </td>
                     <td className="px-4 py-4 text-right">
-                      <p className="text-sm font-semibold text-white">${app.loanAmount.toLocaleString()}</p>
+                      <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>${app.loanAmount.toLocaleString()}</p>
                     </td>
                     <td className="px-4 py-4 text-center">
                       <span
@@ -110,14 +110,14 @@ export default function BorrowerApplicationsPage() {
                         {sc.label}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-right text-xs" style={{ color: "#64748b" }}>
+                    <td className="px-4 py-4 text-right text-xs" style={{ color: "var(--text-muted)" }}>
                       {app.submitted}
                     </td>
                     <td className="px-4 py-4">
                       <Link
                         href={`/applications/${app.id}`}
-                        className="px-3 py-1.5 rounded-lg text-xs border transition-all hover:border-blue-500/50 hover:text-blue-400"
-                        style={{ borderColor: "#1e2a3a", color: "#64748b" }}
+                        className="px-3 py-1.5 rounded text-xs border transition-all hover:border-blue-500/50 hover:text-blue-400"
+                        style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
                       >
                         Track
                       </Link>

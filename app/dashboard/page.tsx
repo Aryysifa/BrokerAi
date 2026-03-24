@@ -7,7 +7,6 @@ import {
   mockQueue,
   formatCurrency,
   workflowStatusLabels,
-  priorityColors,
   getAgeHours,
   type QueueApplication,
   type WorkflowStatus,
@@ -118,8 +117,8 @@ export default function WorkQueuePage() {
       <div className="p-6 max-w-screen-2xl mx-auto">
         {/* Page header */}
         <div className="mb-5">
-          <h1 className="text-xl font-bold text-white">Work Queue</h1>
-          <p className="text-sm mt-0.5" style={{ color: "#64748b" }}>
+          <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Work Queue</h1>
+          <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
             Active lending pipeline — {mockQueue.length} applications
           </p>
         </div>
@@ -150,10 +149,10 @@ export default function WorkQueuePage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg px-4 py-3 border flex items-center justify-between"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded px-4 py-3 border flex items-center justify-between"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)", boxShadow: "var(--shadow)" }}
             >
-              <span className="text-xs" style={{ color: "#64748b" }}>
+              <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                 {stat.label}
               </span>
               <span
@@ -168,10 +167,10 @@ export default function WorkQueuePage() {
 
         {/* Pipeline visual */}
         <div
-          className="rounded-lg border p-3 mb-5"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-3 mb-5"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)", boxShadow: "var(--shadow)" }}
         >
-          <p className="text-xs font-semibold mb-2.5 uppercase tracking-wider" style={{ color: "#475569" }}>
+          <p className="text-xs font-semibold mb-2.5 uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>
             Pipeline
           </p>
           <div className="flex items-center gap-1">
@@ -186,22 +185,22 @@ export default function WorkQueuePage() {
                     className="flex-1 rounded px-2 py-1.5 text-center min-w-0"
                     style={{
                       background: active
-                        ? "rgba(59,130,246,0.12)"
-                        : "rgba(255,255,255,0.03)",
+                        ? "rgba(59,130,246,0.08)"
+                        : "var(--bg-panel)",
                       border: active
-                        ? "1px solid rgba(59,130,246,0.3)"
-                        : "1px solid #1e2a3a",
+                        ? "1px solid rgba(59,130,246,0.25)"
+                        : "1px solid var(--border)",
                     }}
                   >
                     <p
                       className="text-xs font-semibold leading-tight truncate"
-                      style={{ color: active ? "#93c5fd" : "#475569" }}
+                      style={{ color: active ? "#3b82f6" : "var(--text-faint)" }}
                     >
                       {workflowStatusLabels[stage]}
                     </p>
                     <p
                       className="text-sm font-bold mt-0.5"
-                      style={{ color: active ? "#3b82f6" : "#334155" }}
+                      style={{ color: active ? "#3b82f6" : "var(--text-faint)" }}
                     >
                       {count}
                     </p>
@@ -210,7 +209,7 @@ export default function WorkQueuePage() {
                     <ArrowRight
                       size={12}
                       className="flex-shrink-0 mx-1"
-                      style={{ color: "#334155" }}
+                      style={{ color: "var(--text-faint)" }}
                     />
                   )}
                 </div>
@@ -222,7 +221,7 @@ export default function WorkQueuePage() {
         {/* Filter tabs */}
         <div
           className="flex items-center gap-1 mb-0 border-b"
-          style={{ borderColor: "#1e2a3a" }}
+          style={{ borderColor: "var(--border)" }}
         >
           {tabs.map((tab) => (
             <button
@@ -230,7 +229,7 @@ export default function WorkQueuePage() {
               onClick={() => setActiveTab(tab.key)}
               className="px-4 py-2.5 text-xs font-medium transition-colors relative flex items-center gap-2"
               style={{
-                color: activeTab === tab.key ? "#93c5fd" : "#64748b",
+                color: activeTab === tab.key ? "#3b82f6" : "var(--text-muted)",
                 borderBottom:
                   activeTab === tab.key
                     ? "2px solid #3b82f6"
@@ -243,9 +242,10 @@ export default function WorkQueuePage() {
                 style={{
                   background:
                     activeTab === tab.key
-                      ? "rgba(59,130,246,0.15)"
-                      : "rgba(255,255,255,0.05)",
-                  color: activeTab === tab.key ? "#60a5fa" : "#64748b",
+                      ? "rgba(59,130,246,0.12)"
+                      : "var(--bg-panel)",
+                  color: activeTab === tab.key ? "#3b82f6" : "var(--text-muted)",
+                  border: "1px solid var(--border)",
                 }}
               >
                 {tab.count}
@@ -256,12 +256,12 @@ export default function WorkQueuePage() {
 
         {/* Table */}
         <div
-          className="rounded-b-lg border border-t-0"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded-b border border-t-0"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+              <tr style={{ borderBottom: "1px solid var(--border)", background: "var(--bg-panel)" }}>
                 {[
                   "",
                   "Application",
@@ -277,12 +277,12 @@ export default function WorkQueuePage() {
                   <th
                     key={i}
                     className="px-3 py-3 text-left font-semibold uppercase tracking-wider"
-                    style={{ color: "#475569", fontSize: "10px" }}
+                    style={{ color: "var(--text-faint)", fontSize: "10px" }}
                   >
                     <span className="flex items-center gap-1">
                       {col}
                       {i > 0 && i < 9 && col && (
-                        <ChevronUp size={10} style={{ color: "#334155" }} />
+                        <ChevronUp size={10} style={{ color: "var(--text-faint)" }} />
                       )}
                     </span>
                   </th>
@@ -295,9 +295,9 @@ export default function WorkQueuePage() {
                 return (
                   <tr
                     key={app.id}
-                    className="transition-colors hover:bg-white/5 group"
+                    className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5 group"
                     style={{
-                      borderBottom: "1px solid #1a2233",
+                      borderBottom: "1px solid var(--border)",
                       borderLeft: app.slaBreached
                         ? "2px solid #ef4444"
                         : "2px solid transparent",
@@ -340,23 +340,23 @@ export default function WorkQueuePage() {
                       </div>
                       <p
                         className="font-medium mt-0.5 whitespace-nowrap"
-                        style={{ color: "#e2e8f0", fontSize: "12px" }}
+                        style={{ color: "var(--text-primary)", fontSize: "12px" }}
                       >
                         {app.applicantName}
                       </p>
-                      <p style={{ color: "#475569", fontSize: "10px" }}>
+                      <p style={{ color: "var(--text-faint)", fontSize: "10px" }}>
                         {ageH}h ago
                       </p>
                     </td>
 
                     {/* Loan */}
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <p className="font-bold text-white" style={{ fontSize: "12px" }}>
+                      <p className="font-bold" style={{ fontSize: "12px", color: "var(--text-primary)" }}>
                         {formatCurrency(app.loanAmount)}
                       </p>
                       <p
                         className="capitalize mt-0.5"
-                        style={{ color: "#64748b", fontSize: "11px" }}
+                        style={{ color: "var(--text-muted)", fontSize: "11px" }}
                       >
                         {app.loanType}
                       </p>
@@ -365,7 +365,7 @@ export default function WorkQueuePage() {
                     {/* Property */}
                     <td
                       className="px-3 py-3 max-w-[160px]"
-                      style={{ color: "#94a3b8", fontSize: "11px" }}
+                      style={{ color: "var(--text-secondary)", fontSize: "11px" }}
                     >
                       <span className="truncate block">{app.propertyAddress}</span>
                     </td>
@@ -388,7 +388,7 @@ export default function WorkQueuePage() {
                           color:
                             app.assignedTo === "Unassigned"
                               ? "#f59e0b"
-                              : "#e2e8f0",
+                              : "var(--text-primary)",
                         }}
                       >
                         {app.assignedTo}
@@ -398,7 +398,7 @@ export default function WorkQueuePage() {
                     {/* Risk */}
                     <td className="px-3 py-3 whitespace-nowrap">
                       {app.riskScore === 0 ? (
-                        <span style={{ color: "#475569" }}>—</span>
+                        <span style={{ color: "var(--text-faint)" }}>—</span>
                       ) : (
                         <span
                           className="font-bold font-mono text-sm"
@@ -412,7 +412,7 @@ export default function WorkQueuePage() {
                     {/* Broker */}
                     <td
                       className="px-3 py-3"
-                      style={{ color: "#64748b", fontSize: "11px" }}
+                      style={{ color: "var(--text-muted)", fontSize: "11px" }}
                     >
                       <span className="truncate block max-w-[120px]">
                         {app.brokerName}
@@ -431,8 +431,8 @@ export default function WorkQueuePage() {
                           Open
                         </Link>
                         <button
-                          className="w-6 h-6 flex items-center justify-center rounded transition-colors hover:bg-white/10"
-                          style={{ color: "#64748b" }}
+                          className="w-6 h-6 flex items-center justify-center rounded transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+                          style={{ color: "var(--text-muted)" }}
                         >
                           <MoreHorizontal size={14} />
                         </button>
@@ -447,9 +447,9 @@ export default function WorkQueuePage() {
           {/* Pagination footer */}
           <div
             className="flex items-center justify-between px-4 py-3 border-t"
-            style={{ borderColor: "#1e2a3a" }}
+            style={{ borderColor: "var(--border)" }}
           >
-            <p className="text-xs" style={{ color: "#475569" }}>
+            <p className="text-xs" style={{ color: "var(--text-faint)" }}>
               Showing {filtered.length} of {mockQueue.length} applications
             </p>
             <div className="flex items-center gap-1">
@@ -458,9 +458,9 @@ export default function WorkQueuePage() {
                   key={p}
                   className="w-7 h-7 rounded text-xs font-medium"
                   style={{
-                    background: "rgba(59,130,246,0.15)",
-                    color: "#93c5fd",
-                    border: "1px solid rgba(59,130,246,0.3)",
+                    background: "rgba(59,130,246,0.12)",
+                    color: "#3b82f6",
+                    border: "1px solid rgba(59,130,246,0.25)",
                   }}
                 >
                   {p}

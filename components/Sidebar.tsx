@@ -13,6 +13,11 @@ import {
   Users,
   Briefcase,
   BarChart3,
+  ShieldAlert,
+  Activity,
+  Scale,
+  ScanSearch,
+  Settings,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 
@@ -38,6 +43,15 @@ const navSections = [
     ],
   },
   {
+    label: "RISK & COMPLIANCE",
+    items: [
+      { href: "/risk", label: "Risk Intelligence", icon: ShieldAlert },
+      { href: "/risk/stress-test", label: "Stress Testing", icon: Activity },
+      { href: "/compliance", label: "APG 223", icon: Scale },
+      { href: "/fraud", label: "Fraud Detection", icon: ScanSearch },
+    ],
+  },
+  {
     label: "INTELLIGENCE",
     items: [
       { href: "/insights", label: "AI Insights", icon: Lightbulb },
@@ -50,27 +64,22 @@ export default function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const router = useRouter();
-
   const handleLogout = () => {
     logout();
     router.push("/login");
   };
 
-  const initials = user?.name
-    ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
-    : "U";
-
   return (
-    <aside className="w-64 min-h-screen flex flex-col" style={{ background: "#0d1117", borderRight: "1px solid #1e2a3a" }}>
+    <aside className="w-64 min-h-screen flex flex-col" style={{ background: "var(--bg-sidebar)", borderRight: "1px solid var(--border-sidebar)" }}>
       {/* Logo */}
-      <div className="p-5 border-b" style={{ borderColor: "#1e2a3a" }}>
+      <div className="p-5 border-b" style={{ borderColor: "var(--border-sidebar)" }}>
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
+          <div className="w-9 h-9 rounded flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}>
             <Brain size={18} className="text-white" />
           </div>
           <div>
-            <p className="font-bold text-white text-sm tracking-wide">MORTGAGE AI</p>
-            <p className="text-xs" style={{ color: "#64748b" }}>Lender Portal</p>
+            <p className="font-bold text-sm tracking-wide" style={{ color: "var(--text-primary)" }}>MORTGAGE AI</p>
+            <p className="text-xs" style={{ color: "var(--text-muted)" }}>Lender Portal</p>
           </div>
         </div>
       </div>
@@ -79,21 +88,22 @@ export default function Sidebar() {
       <nav className="flex-1 px-3 pt-5 space-y-5 overflow-y-auto">
         {navSections.map((section) => (
           <div key={section.label}>
-            <p className="px-3 mb-1.5 text-xs font-semibold tracking-widest uppercase" style={{ color: "#475569" }}>
+            <p className="px-3 mb-1.5 text-xs font-semibold tracking-widest uppercase" style={{ color: "var(--text-faint)" }}>
               {section.label}
             </p>
             <div className="space-y-0.5">
               {section.items.map(({ href, label, icon: Icon }) => {
-                const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(href + "/"));
+                const active = pathname === href || (href !== "/dashboard" && href !== "/risk" && pathname.startsWith(href + "/")) || (href === "/risk" && pathname === "/risk");
                 return (
                   <Link
                     key={href}
                     href={href}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all group"
+                    className="flex items-center gap-3 px-3 py-2.5 text-sm transition-all group"
                     style={{
-                      background: active ? "rgba(29,78,216,0.15)" : "transparent",
-                      color: active ? "#93c5fd" : "#64748b",
-                      border: active ? "1px solid rgba(29,78,216,0.25)" : "1px solid transparent",
+                      background: active ? "var(--bg-sidebar-active)" : "transparent",
+                      color: active ? "var(--text-sidebar-active)" : "var(--text-sidebar)",
+                      borderLeft: active ? "2px solid var(--accent-light)" : "2px solid transparent",
+                      borderRadius: 0,
                     }}
                   >
                     <Icon size={15} />
@@ -108,25 +118,26 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t" style={{ borderColor: "#1e2a3a" }}>
-        <div className="flex items-center gap-3 px-3 py-2">
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0"
-            style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
-          >
-            {initials}
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-xs text-white font-medium truncate">{user?.name ?? "Underwriter"}</p>
-            <p className="text-xs truncate" style={{ color: "#475569" }}>{user?.email ?? "Admin Access"}</p>
-          </div>
-        </div>
+      <div className="border-t" style={{ borderColor: "var(--border-sidebar)" }}>
+        <Link
+          href="/settings"
+          className="flex items-center gap-3 px-6 py-3 text-sm transition-all"
+          style={{
+            background: pathname === "/settings" ? "var(--bg-sidebar-active)" : "transparent",
+            color: pathname === "/settings" ? "var(--text-sidebar-active)" : "var(--text-sidebar)",
+            borderLeft: pathname === "/settings" ? "2px solid var(--accent-light)" : "2px solid transparent",
+          }}
+        >
+          <Settings size={15} />
+          <span className="flex-1">Settings</span>
+          {pathname === "/settings" && <ChevronRight size={13} />}
+        </Link>
         <button
           onClick={handleLogout}
-          className="mt-2 flex items-center gap-2 w-full px-3 py-2 rounded-lg text-xs transition-all hover:bg-red-500/10 hover:text-red-400"
-          style={{ color: "#475569" }}
+          className="flex items-center gap-3 w-full px-6 py-3 text-sm transition-all hover:bg-red-500/10 hover:text-red-400"
+          style={{ color: "var(--text-sidebar)", borderLeft: "2px solid transparent" }}
         >
-          <LogOut size={13} />
+          <LogOut size={15} />
           Sign Out
         </button>
       </div>

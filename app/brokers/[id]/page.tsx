@@ -75,12 +75,12 @@ const TIER_INFO: Record<BrokerProfile["tier"], { label: string; desc: string; co
   silver: {
     label: "Silver",
     desc: "Established brokers meeting baseline quality standards. Standard processing with access to broker portal.",
-    color: "#94a3b8",
+    color: "var(--text-secondary)",
   },
   standard: {
     label: "Standard",
     desc: "New or lower-volume brokers. Standard accreditation terms apply. Eligible for tier review after 12 months.",
-    color: "#64748b",
+    color: "var(--text-muted)",
   },
 };
 
@@ -113,7 +113,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
         <Link
           href="/brokers"
           className="inline-flex items-center gap-1.5 text-xs mb-4 transition-colors hover:opacity-80"
-          style={{ color: "#64748b" }}
+          style={{ color: "var(--text-muted)" }}
         >
           <ArrowLeft size={13} />
           Back to Brokers
@@ -121,8 +121,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
         {/* Header */}
         <div
-          className="rounded-xl border p-5 mb-5"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          className="rounded border p-5 mb-5"
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
@@ -134,7 +134,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <h1 className="text-xl font-bold text-white">{broker.name}</h1>
+                  <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>{broker.name}</h1>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${tierColors[broker.tier]}`}>
                     {broker.tier}
                   </span>
@@ -142,8 +142,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                     {broker.accreditationStatus}
                   </span>
                 </div>
-                <p className="text-sm font-medium mb-1.5" style={{ color: "#94a3b8" }}>{broker.company}</p>
-                <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: "#64748b" }}>
+                <p className="text-sm font-medium mb-1.5" style={{ color: "var(--text-secondary)" }}>{broker.company}</p>
+                <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: "var(--text-muted)" }}>
                   <span className="flex items-center gap-1"><Shield size={11} />{broker.licenceNumber}</span>
                   <span className="flex items-center gap-1"><FileText size={11} />{broker.aggregatorGroup}</span>
                   <span className="flex items-center gap-1"><Mail size={11} />{broker.email}</span>
@@ -160,7 +160,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
           {/* Main content */}
           <div className="flex-1 min-w-0">
             {/* Tabs */}
-            <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "#1e2a3a" }}>
+            <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "var(--border)" }}>
               {tabs.map((tab) => (
                 <Link
                   key={tab.key}
@@ -178,44 +178,44 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
             <div
               className="rounded-b-xl border border-t-0 p-5"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
               {/* ── Overview Tab ── */}
               {activeTab === "overview" && (
                 <div className="space-y-5">
                   {/* Accreditation details */}
                   <div
-                    className="rounded-lg border p-4"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border p-4"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Accreditation Details</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Accreditation Details</p>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Licence Number</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Licence Number</p>
                         <p className="text-sm font-mono font-medium" style={{ color: "#3b82f6" }}>{broker.licenceNumber}</p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Aggregator Group</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Aggregator Group</p>
                         <p className="text-sm font-medium text-white">{broker.aggregatorGroup}</p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Status</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Status</p>
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${accreditationColors[broker.accreditationStatus]}`}>
                           {broker.accreditationStatus}
                         </span>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Accredited Since</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Accredited Since</p>
                         <p className="text-sm font-medium text-white">{broker.accreditedSince}</p>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>Tier</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>Tier</p>
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border capitalize ${tierColors[broker.tier]}`}>
                           {broker.tier}
                         </span>
                       </div>
                       <div>
-                        <p className="text-xs mb-0.5" style={{ color: "#64748b" }}>State</p>
+                        <p className="text-xs mb-0.5" style={{ color: "var(--text-muted)" }}>State</p>
                         <p className="text-sm font-medium text-white">{broker.state}</p>
                       </div>
                     </div>
@@ -223,7 +223,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
                   {/* Performance Summary */}
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Performance Summary</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Performance Summary</p>
                     <div className="grid grid-cols-4 gap-3">
                       {[
                         { label: "Lodged", value: broker.totalLodged, color: "#3b82f6" },
@@ -233,10 +233,10 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                       ].map((item) => (
                         <div
                           key={item.label}
-                          className="rounded-lg border p-3"
-                          style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                          className="rounded border p-3"
+                          style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                         >
-                          <p className="text-xs mb-1" style={{ color: "#64748b" }}>{item.label}</p>
+                          <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{item.label}</p>
                           <p className="text-xl font-bold font-mono" style={{ color: item.color }}>
                             {item.value}
                           </p>
@@ -247,9 +247,9 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
                   {/* Tier explanation */}
                   <div
-                    className="rounded-lg border p-4"
+                    className="rounded border p-4"
                     style={{
-                      background: "#0a0e1a",
+                      background: "var(--bg-panel)",
                       borderColor: `${tierInfo.color}30`,
                       borderLeft: `3px solid ${tierInfo.color}`,
                     }}
@@ -257,21 +257,21 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                     <p className="text-xs font-semibold mb-1" style={{ color: tierInfo.color }}>
                       {tierInfo.label} Tier
                     </p>
-                    <p className="text-xs leading-relaxed" style={{ color: "#94a3b8" }}>
+                    <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                       {tierInfo.desc}
                     </p>
                   </div>
 
                   {/* Notes */}
                   <div
-                    className="rounded-lg border p-4"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border p-4"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "#475569" }}>Notes</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--text-faint)" }}>Notes</p>
                     {broker.notes ? (
-                      <p className="text-xs leading-relaxed" style={{ color: "#94a3b8" }}>{broker.notes}</p>
+                      <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{broker.notes}</p>
                     ) : (
-                      <p className="text-xs" style={{ color: "#64748b" }}>No notes on file.</p>
+                      <p className="text-xs" style={{ color: "var(--text-muted)" }}>No notes on file.</p>
                     )}
                   </div>
                 </div>
@@ -283,18 +283,18 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                   {brokerApps.length === 0 ? (
                     <div className="text-center py-12">
                       <FileText size={32} className="mx-auto mb-3" style={{ color: "#334155" }} />
-                      <p className="text-sm font-medium" style={{ color: "#64748b" }}>No active applications</p>
-                      <p className="text-xs mt-1" style={{ color: "#475569" }}>This broker has no applications in the current pipeline.</p>
+                      <p className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>No active applications</p>
+                      <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>This broker has no applications in the current pipeline.</p>
                     </div>
                   ) : (
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                        <tr style={{ borderBottom: "1px solid var(--border)" }}>
                           {["ID", "Applicant", "Amount", "Workflow Status", "SLA", "Risk Score", "Submitted"].map((col) => (
                             <th
                               key={col}
                               className="pb-2 text-left font-semibold uppercase tracking-wider"
-                              style={{ color: "#475569", fontSize: "10px" }}
+                              style={{ color: "var(--text-faint)", fontSize: "10px" }}
                             >
                               {col}
                             </th>
@@ -305,8 +305,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                         {brokerApps.map((app) => (
                           <tr
                             key={app.id}
-                            className="hover:bg-white/5 transition-colors"
-                            style={{ borderBottom: "1px solid #1a2233" }}
+                            className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                            style={{ borderBottom: "1px solid var(--border)" }}
                           >
                             <td className="py-2.5 pr-3">
                               <Link
@@ -317,8 +317,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                                 {app.id}
                               </Link>
                             </td>
-                            <td className="py-2.5 pr-3 font-medium text-white">{app.applicantName}</td>
-                            <td className="py-2.5 pr-3 text-white">{formatCurrency(app.loanAmount)}</td>
+                            <td className="py-2.5 pr-3 font-medium "style={{ color: "var(--text-primary)" }}>{app.applicantName}</td>
+                            <td className="py-2.5 pr-3 "style={{ color: "var(--text-primary)" }}>{formatCurrency(app.loanAmount)}</td>
                             <td className="py-2.5 pr-3">
                               <WorkflowBadge status={app.workflowStatus} />
                             </td>
@@ -329,7 +329,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                                   Breached
                                 </span>
                               ) : (
-                                <span className="text-xs" style={{ color: "#64748b" }}>On track</span>
+                                <span className="text-xs" style={{ color: "var(--text-muted)" }}>On track</span>
                               )}
                             </td>
                             <td className="py-2.5 pr-3">
@@ -342,7 +342,7 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                                 {app.riskScore > 0 ? app.riskScore : "—"}
                               </span>
                             </td>
-                            <td className="py-2.5" style={{ color: "#64748b" }}>
+                            <td className="py-2.5" style={{ color: "var(--text-muted)" }}>
                               {app.submittedAt.split("T")[0]}
                             </td>
                           </tr>
@@ -365,30 +365,30 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                     ].map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-lg border p-3"
-                        style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                        className="rounded border p-3"
+                        style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                       >
-                        <p className="text-xs mb-1" style={{ color: "#64748b" }}>{m.label}</p>
+                        <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{m.label}</p>
                         <p className="text-2xl font-bold font-mono" style={{ color: m.color }}>{m.value}</p>
-                        <p className="text-xs mt-1" style={{ color: "#475569" }}>Platform avg: {m.platformAvg}</p>
+                        <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>Platform avg: {m.platformAvg}</p>
                       </div>
                     ))}
                   </div>
 
                   {/* Comparison bars */}
                   <div
-                    className="rounded-lg border p-4"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border p-4"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "#475569" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "var(--text-faint)" }}>
                       Platform Comparison
                     </p>
                     <div className="space-y-4">
                       {/* Approval Rate */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs" style={{ color: "#94a3b8" }}>Approval Rate</span>
-                          <span className="text-xs font-mono" style={{ color: "#64748b" }}>
+                          <span className="text-xs" style={{ color: "var(--text-secondary)" }}>Approval Rate</span>
+                          <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
                             This broker: <span style={{ color: approvalPct >= PLATFORM_APPROVAL_RATE ? "#10b981" : "#f59e0b" }}>{approvalPct}%</span>
                             {" · "}Platform: {PLATFORM_APPROVAL_RATE}%
                           </span>
@@ -408,8 +408,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                       {/* Default Rate — lower is better */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs" style={{ color: "#94a3b8" }}>Default Rate (lower = better)</span>
-                          <span className="text-xs font-mono" style={{ color: "#64748b" }}>
+                          <span className="text-xs" style={{ color: "var(--text-secondary)" }}>Default Rate (lower = better)</span>
+                          <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
                             This broker: <span style={{ color: defaultRateColor(broker.defaultRate) }}>{broker.defaultRate.toFixed(1)}%</span>
                             {" · "}Platform: {PLATFORM_DEFAULT_RATE}%
                           </span>
@@ -429,8 +429,8 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                       {/* Turnaround */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xs" style={{ color: "#94a3b8" }}>Avg Turnaround (days, lower = better)</span>
-                          <span className="text-xs font-mono" style={{ color: "#64748b" }}>
+                          <span className="text-xs" style={{ color: "var(--text-secondary)" }}>Avg Turnaround (days, lower = better)</span>
+                          <span className="text-xs font-mono" style={{ color: "var(--text-muted)" }}>
                             This broker: <span style={{ color: broker.avgTurnaroundDays <= PLATFORM_TURNAROUND ? "#10b981" : "#f59e0b" }}>{broker.avgTurnaroundDays}d</span>
                             {" · "}Platform: {PLATFORM_TURNAROUND}d
                           </span>
@@ -451,20 +451,20 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
                   {/* Monthly performance table */}
                   <div
-                    className="rounded-lg border"
-                    style={{ background: "#0a0e1a", borderColor: "#1e2a3a" }}
+                    className="rounded border"
+                    style={{ background: "var(--bg-panel)", borderColor: "var(--border)" }}
                   >
-                    <div className="px-4 py-3 border-b" style={{ borderColor: "#1e2a3a" }}>
-                      <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "#475569" }}>Monthly Performance (Last 6 Months)</p>
+                    <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+                      <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Monthly Performance (Last 6 Months)</p>
                     </div>
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+                        <tr style={{ borderBottom: "1px solid var(--border)" }}>
                           {["Month", "Lodged", "Approved", "Settled", "Volume"].map((col) => (
                             <th
                               key={col}
                               className="px-4 py-2.5 text-left font-semibold uppercase tracking-wider"
-                              style={{ color: "#475569", fontSize: "10px" }}
+                              style={{ color: "var(--text-faint)", fontSize: "10px" }}
                             >
                               {col}
                             </th>
@@ -475,14 +475,14 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
                         {MONTHLY_PERF.map((row) => (
                           <tr
                             key={row.month}
-                            className="hover:bg-white/5 transition-colors"
-                            style={{ borderBottom: "1px solid #1a2233" }}
+                            className="hover:bg-black/[0.02] dark:hover:bg-white/5 transition-colors"
+                            style={{ borderBottom: "1px solid var(--border)" }}
                           >
-                            <td className="px-4 py-2.5 text-white">{row.month}</td>
+                            <td className="px-4 py-2.5 "style={{ color: "var(--text-primary)" }}>{row.month}</td>
                             <td className="px-4 py-2.5" style={{ color: "#3b82f6" }}>{row.lodged}</td>
                             <td className="px-4 py-2.5" style={{ color: "#10b981" }}>{row.approved}</td>
                             <td className="px-4 py-2.5" style={{ color: "#8b5cf6" }}>{row.settled}</td>
-                            <td className="px-4 py-2.5 font-medium text-white">{formatVolume(row.volume)}</td>
+                            <td className="px-4 py-2.5 font-medium "style={{ color: "var(--text-primary)" }}>{formatVolume(row.volume)}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -497,25 +497,25 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
           <div className="w-72 flex-shrink-0 space-y-4">
             {/* Performance Snapshot */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Performance Snapshot</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Performance Snapshot</p>
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Total Lodged</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Total Lodged</span>
                   <span className="font-bold font-mono text-sm" style={{ color: "#3b82f6" }}>{broker.totalLodged}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Total Approved</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Total Approved</span>
                   <span className="font-bold font-mono text-sm" style={{ color: "#10b981" }}>{broker.totalApproved}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Approval Rate</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Approval Rate</span>
                   <span className="font-bold font-mono text-sm" style={{ color: approvalPct >= 80 ? "#10b981" : "#f59e0b" }}>{approvalPct}%</span>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "#1e2a3a" }}>
-                  <span className="text-xs" style={{ color: "#64748b" }}>Settled Volume</span>
+                <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "var(--border)" }}>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Settled Volume</span>
                   <span className="font-bold text-sm text-white">{formatVolume(broker.totalVolume)}</span>
                 </div>
               </div>
@@ -523,19 +523,19 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
             {/* Risk Metrics */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Risk Metrics</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Risk Metrics</p>
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Default Rate</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Default Rate</span>
                   <span className="font-bold font-mono text-sm" style={{ color: defaultRateColor(broker.defaultRate) }}>
                     {broker.defaultRate.toFixed(1)}%
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs" style={{ color: "#64748b" }}>Avg Turnaround</span>
+                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>Avg Turnaround</span>
                   <span className="font-bold font-mono text-sm text-white">{broker.avgTurnaroundDays}d</span>
                 </div>
               </div>
@@ -543,22 +543,22 @@ function BrokerProfileContent({ brokerId }: { brokerId: string }) {
 
             {/* Contact */}
             <div
-              className="rounded-xl border p-4"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border p-4"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "#475569" }}>Contact</p>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-faint)" }}>Contact</p>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Mail size={11} style={{ color: "#64748b" }} />
-                  <span className="text-xs" style={{ color: "#94a3b8" }}>{broker.email}</span>
+                  <Mail size={11} style={{ color: "var(--text-muted)" }} />
+                  <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{broker.email}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone size={11} style={{ color: "#64748b" }} />
-                  <span className="text-xs" style={{ color: "#94a3b8" }}>{broker.phone}</span>
+                  <Phone size={11} style={{ color: "var(--text-muted)" }} />
+                  <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{broker.phone}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPin size={11} style={{ color: "#64748b" }} />
-                  <span className="text-xs" style={{ color: "#94a3b8" }}>{broker.state}, Australia</span>
+                  <MapPin size={11} style={{ color: "var(--text-muted)" }} />
+                  <span className="text-xs" style={{ color: "var(--text-secondary)" }}>{broker.state}, Australia</span>
                 </div>
               </div>
             </div>

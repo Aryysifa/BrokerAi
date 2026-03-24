@@ -51,10 +51,10 @@ export default function LoginPage() {
     router.push(regRole === "lender" ? "/dashboard" : "/borrower/dashboard");
   };
 
-  const inputCls = "w-full px-3 py-2.5 rounded-lg text-sm border outline-none focus:border-blue-500 transition-colors";
-  const inputStyle = { background: "#0a0e1a", borderColor: "#1e2a3a", color: "#e2e8f0" };
+  const inputCls = "w-full px-3 py-2.5 rounded text-sm border outline-none focus:border-blue-500 transition-colors";
+  const inputStyle = { background: "var(--bg-panel)", borderColor: "var(--border)", color: "var(--text-primary)" };
   const labelCls = "block text-xs font-medium mb-1.5";
-  const labelStyle = { color: "#94a3b8" };
+  const labelStyle = { color: "var(--text-secondary)" };
 
   const RoleCard = ({
     role,
@@ -68,16 +68,16 @@ export default function LoginPage() {
     <button
       type="button"
       onClick={() => { onSelect(); setError(""); }}
-      className="flex-1 p-4 rounded-xl border text-left transition-all"
+      className="flex-1 p-4 rounded border text-left transition-all"
       style={{
-        background: selected ? "rgba(29,78,216,0.12)" : "#0a0e1a",
-        borderColor: selected ? "#3b82f6" : "#1e2a3a",
+        background: selected ? "rgba(29,78,216,0.08)" : "var(--bg-panel)",
+        borderColor: selected ? "#3b82f6" : "var(--border)",
         outline: "none",
       }}
     >
       <div
-        className="w-9 h-9 rounded-lg flex items-center justify-center mb-3"
-        style={{ background: selected ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "#1e2a3a" }}
+        className="w-9 h-9 rounded flex items-center justify-center mb-3"
+        style={{ background: selected ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "var(--border)" }}
       >
         {role === "lender" ? (
           <Building2 size={18} className={selected ? "text-white" : "text-slate-500"} />
@@ -85,10 +85,10 @@ export default function LoginPage() {
           <User size={18} className={selected ? "text-white" : "text-slate-500"} />
         )}
       </div>
-      <p className="text-sm font-semibold mb-1" style={{ color: selected ? "#93c5fd" : "#94a3b8" }}>
+      <p className="text-sm font-semibold mb-1" style={{ color: selected ? "#3b82f6" : "var(--text-secondary)" }}>
         {role === "lender" ? "Lender / Broker" : "Borrower"}
       </p>
-      <p className="text-xs" style={{ color: "#475569" }}>
+      <p className="text-xs" style={{ color: "var(--text-faint)" }}>
         {role === "lender"
           ? "Manage applications and portfolio"
           : "Apply for and track your mortgage"}
@@ -99,38 +99,38 @@ export default function LoginPage() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-4 py-12"
-      style={{ background: "#06080f" }}
+      style={{ background: "var(--bg)" }}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 mb-8">
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center"
+          className="w-10 h-10 rounded flex items-center justify-center"
           style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
         >
           <Brain size={20} className="text-white" />
         </div>
         <div>
-          <p className="font-bold text-white tracking-wide">MORTGAGE AI</p>
-          <p className="text-xs" style={{ color: "#64748b" }}>Intelligent Underwriting Platform</p>
+          <p className="font-bold tracking-wide" style={{ color: "var(--text-primary)" }}>MORTGAGE AI</p>
+          <p className="text-xs" style={{ color: "var(--text-muted)" }}>Intelligent Underwriting Platform</p>
         </div>
       </div>
 
       {/* Card */}
       <div
-        className="w-full max-w-md rounded-2xl border p-8"
-        style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+        className="w-full max-w-md rounded border p-8"
+        style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
       >
         {/* Tabs */}
-        <div className="flex rounded-lg p-1 mb-7" style={{ background: "#0a0e1a" }}>
+        <div className="flex rounded p-1 mb-7" style={{ background: "var(--bg-panel)" }}>
           {(["login", "register"] as Tab[]).map((t) => (
             <button
               key={t}
               type="button"
               onClick={() => { setTab(t); setError(""); setSelectedRole(null); }}
-              className="flex-1 py-2 rounded-md text-sm font-medium transition-all"
+              className="flex-1 py-2 rounded text-sm font-medium transition-all"
               style={{
-                background: tab === t ? "#1e2a3a" : "transparent",
-                color: tab === t ? "#e2e8f0" : "#64748b",
+                background: tab === t ? "var(--border)" : "transparent",
+                color: tab === t ? "var(--text-primary)" : "var(--text-muted)",
               }}
             >
               {t === "login" ? "Sign In" : "Create Account"}
@@ -142,7 +142,7 @@ export default function LoginPage() {
         {tab === "login" && (
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <p className="text-xs font-medium mb-3" style={{ color: "#64748b" }}>
+              <p className="text-xs font-medium mb-3" style={{ color: "var(--text-muted)" }}>
                 Select your role
               </p>
               <div className="flex gap-3">
@@ -188,7 +188,7 @@ export default function LoginPage() {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3 top-1/2 -translate-y-1/2"
-                      style={{ color: "#475569" }}
+                      style={{ color: "var(--text-faint)" }}
                     >
                       {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
@@ -203,7 +203,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90"
+              className="w-full py-2.5 rounded text-sm font-semibold text-white transition-all hover:opacity-90"
               style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
             >
               Sign In
@@ -215,7 +215,7 @@ export default function LoginPage() {
         {tab === "register" && (
           <form onSubmit={handleRegister} className="space-y-5">
             <div>
-              <p className="text-xs font-medium mb-3" style={{ color: "#64748b" }}>
+              <p className="text-xs font-medium mb-3" style={{ color: "var(--text-muted)" }}>
                 I am a...
               </p>
               <div className="flex gap-3">
@@ -286,7 +286,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2"
-                  style={{ color: "#475569" }}
+                  style={{ color: "var(--text-faint)" }}
                 >
                   {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -312,7 +312,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90"
+              className="w-full py-2.5 rounded text-sm font-semibold text-white transition-all hover:opacity-90"
               style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)" }}
             >
               Create Account

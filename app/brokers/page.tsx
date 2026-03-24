@@ -61,13 +61,13 @@ export default function BrokersPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h1 className="text-xl font-bold text-white">Broker Management</h1>
-            <p className="text-sm mt-0.5" style={{ color: "#64748b" }}>
+            <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Broker Management</h1>
+            <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
               {accreditedCount} accredited brokers · {mockBrokers.length} total on panel
             </p>
           </div>
           <button
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium text-white"
             style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)", border: "1px solid rgba(124,58,237,0.3)" }}
           >
             <UserPlus size={14} />
@@ -85,15 +85,15 @@ export default function BrokersPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border px-4 py-3 flex items-center justify-between"
-              style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+              className="rounded border px-4 py-3 flex items-center justify-between"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
               <div>
-                <p className="text-xs mb-1" style={{ color: "#64748b" }}>{stat.label}</p>
+                <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>{stat.label}</p>
                 <p className="text-xl font-bold" style={{ color: stat.color }}>{stat.value}</p>
               </div>
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center"
+                className="w-8 h-8 rounded flex items-center justify-center"
                 style={{ background: `${stat.color}20`, color: stat.color }}
               >
                 {stat.icon}
@@ -103,7 +103,7 @@ export default function BrokersPage() {
         </div>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "#1e2a3a" }}>
+        <div className="flex items-center gap-1 border-b mb-0" style={{ borderColor: "var(--border)" }}>
           {filterTabs.map((tab) => (
             <button
               key={tab.key}
@@ -122,11 +122,11 @@ export default function BrokersPage() {
         {/* Table */}
         <div
           className="rounded-b-lg border border-t-0"
-          style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+          style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
         >
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+              <tr style={{ borderBottom: "1px solid var(--border)" }}>
                 {[
                   "Broker",
                   "Tier",
@@ -143,7 +143,7 @@ export default function BrokersPage() {
                   <th
                     key={col}
                     className="px-3 py-3 text-left font-semibold uppercase tracking-wider"
-                    style={{ color: "#475569", fontSize: "10px" }}
+                    style={{ color: "var(--text-faint)", fontSize: "10px" }}
                   >
                     {col}
                   </th>
@@ -158,8 +158,8 @@ export default function BrokersPage() {
                 return (
                   <tr
                     key={broker.id}
-                    className="transition-colors hover:bg-white/5"
-                    style={{ borderBottom: "1px solid #1a2233" }}
+                    className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5"
+                    style={{ borderBottom: "1px solid var(--border)" }}
                   >
                     {/* Broker */}
                     <td className="px-3 py-3">
@@ -172,7 +172,7 @@ export default function BrokersPage() {
                         </div>
                         <div>
                           <p className="font-semibold text-white text-xs">{broker.name}</p>
-                          <p style={{ color: "#64748b", fontSize: "10px" }}>{broker.company}</p>
+                          <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>{broker.company}</p>
                         </div>
                       </div>
                     </td>
@@ -194,7 +194,7 @@ export default function BrokersPage() {
                     {/* Aggregator */}
                     <td className="px-3 py-3">
                       <p className="text-white text-xs">{broker.aggregatorGroup}</p>
-                      <p style={{ color: "#64748b", fontSize: "10px" }}>{broker.state}</p>
+                      <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>{broker.state}</p>
                     </td>
 
                     {/* Pipeline */}
@@ -202,7 +202,7 @@ export default function BrokersPage() {
                       <span className="font-bold text-sm" style={{ color: broker.applicationIds.length > 0 ? "#3b82f6" : "#475569" }}>
                         {broker.applicationIds.length}
                       </span>
-                      <span className="text-xs ml-1" style={{ color: "#64748b" }}>active</span>
+                      <span className="text-xs ml-1" style={{ color: "var(--text-muted)" }}>active</span>
                     </td>
 
                     {/* Approvals */}
@@ -210,15 +210,15 @@ export default function BrokersPage() {
                       <p className="font-bold text-xs" style={{ color: approvalPct >= 80 ? "#10b981" : "#f59e0b" }}>
                         {approvalPct}%
                       </p>
-                      <p style={{ color: "#64748b", fontSize: "10px" }}>
+                      <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>
                         {broker.totalApproved}/{broker.totalLodged}
                       </p>
                     </td>
 
                     {/* Volume */}
                     <td className="px-3 py-3 whitespace-nowrap">
-                      <span className="font-medium text-white">{formatVolume(broker.totalVolume)}</span>
-                      <p style={{ color: "#64748b", fontSize: "10px" }}>settled</p>
+                      <span className="font-medium" style={{ color: "var(--text-primary)" }}>{formatVolume(broker.totalVolume)}</span>
+                      <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>settled</p>
                     </td>
 
                     {/* Default Rate */}
@@ -231,11 +231,11 @@ export default function BrokersPage() {
                     {/* Avg Turnaround */}
                     <td className="px-3 py-3 whitespace-nowrap">
                       <span className="font-mono text-sm text-white">{broker.avgTurnaroundDays}</span>
-                      <span className="text-xs ml-1" style={{ color: "#64748b" }}>days</span>
+                      <span className="text-xs ml-1" style={{ color: "var(--text-muted)" }}>days</span>
                     </td>
 
                     {/* Last Activity */}
-                    <td className="px-3 py-3" style={{ color: "#64748b", fontSize: "11px" }}>
+                    <td className="px-3 py-3" style={{ color: "var(--text-muted)", fontSize: "11px" }}>
                       {broker.lastActivityAt}
                     </td>
 
@@ -258,9 +258,9 @@ export default function BrokersPage() {
           {/* Footer */}
           <div
             className="flex items-center justify-between px-4 py-3 border-t"
-            style={{ borderColor: "#1e2a3a" }}
+            style={{ borderColor: "var(--border)" }}
           >
-            <p className="text-xs" style={{ color: "#475569" }}>
+            <p className="text-xs" style={{ color: "var(--text-faint)" }}>
               Showing {filtered.length} of {mockBrokers.length} brokers
             </p>
           </div>

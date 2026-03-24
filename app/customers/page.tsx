@@ -21,7 +21,7 @@ function creditScoreColor(score: number): string {
 function TrendIcon({ trend }: { trend: CustomerProfile["creditScoreTrend"] }) {
   if (trend === "improving") return <TrendingUp size={11} style={{ color: "#10b981" }} />;
   if (trend === "declining") return <TrendingDown size={11} style={{ color: "#ef4444" }} />;
-  return <Minus size={11} style={{ color: "#64748b" }} />;
+  return <Minus size={11} style={{ color: "var(--text-muted)" }} />;
 }
 
 export default function CustomersPage() {
@@ -31,13 +31,13 @@ export default function CustomersPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h1 className="text-xl font-bold text-white">Customers</h1>
-            <p className="text-sm mt-0.5" style={{ color: "#64748b" }}>
+            <h1 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>Customers</h1>
+            <p className="text-sm mt-0.5" style={{ color: "var(--text-muted)" }}>
               {mockCustomers.length} profiles — borrower registry
             </p>
           </div>
           <button
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-medium text-white"
             style={{ background: "linear-gradient(135deg, #1d4ed8, #7c3aed)", border: "1px solid rgba(124,58,237,0.3)" }}
           >
             <UserPlus size={14} />
@@ -48,20 +48,20 @@ export default function CustomersPage() {
         {/* Search + filter bar */}
         <div className="flex items-center gap-3 mb-5">
           <div
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border flex-1 max-w-xs"
-            style={{ background: "#0d1117", borderColor: "#1e2a3a" }}
+            className="flex items-center gap-2 px-3 py-2 rounded border flex-1 max-w-xs"
+            style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
           >
-            <Search size={13} style={{ color: "#64748b" }} />
+            <Search size={13} style={{ color: "var(--text-muted)" }} />
             <input
               type="text"
               placeholder="Search customers..."
               className="bg-transparent text-xs outline-none flex-1"
-              style={{ color: "#e2e8f0" }}
+              style={{ color: "var(--text-primary)" }}
               readOnly
             />
           </div>
           {/* Segment filter tabs */}
-          <div className="flex items-center gap-1 border-b" style={{ borderColor: "#1e2a3a" }}>
+          <div className="flex items-center gap-1 border-b" style={{ borderColor: "var(--border)" }}>
             {["All", "Retail", "Premium", "Private"].map((tab) => (
               <button
                 key={tab}
@@ -78,10 +78,10 @@ export default function CustomersPage() {
         </div>
 
         {/* Table */}
-        <div className="rounded-lg border" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+        <div className="rounded border" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #1e2a3a" }}>
+              <tr style={{ borderBottom: "1px solid var(--border)" }}>
                 {[
                   "Customer",
                   "Segment",
@@ -97,7 +97,7 @@ export default function CustomersPage() {
                   <th
                     key={i}
                     className="px-3 py-3 text-left font-semibold uppercase tracking-wider"
-                    style={{ color: "#475569", fontSize: "10px" }}
+                    style={{ color: "var(--text-faint)", fontSize: "10px" }}
                   >
                     {col}
                   </th>
@@ -108,8 +108,8 @@ export default function CustomersPage() {
               {mockCustomers.map((cust) => (
                 <tr
                   key={cust.id}
-                  className="transition-colors hover:bg-white/5"
-                  style={{ borderBottom: "1px solid #1a2233" }}
+                  className="transition-colors hover:bg-black/[0.02] dark:hover:bg-white/5"
+                  style={{ borderBottom: "1px solid var(--border)" }}
                 >
                   {/* Customer */}
                   <td className="px-3 py-3">
@@ -124,8 +124,8 @@ export default function CustomersPage() {
                         <p className="font-semibold text-white text-xs">
                           {cust.firstName} {cust.lastName}
                         </p>
-                        <p style={{ color: "#64748b", fontSize: "10px" }}>{cust.email}</p>
-                        <p className="font-mono" style={{ color: "#475569", fontSize: "10px" }}>{cust.id}</p>
+                        <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>{cust.email}</p>
+                        <p className="font-mono" style={{ color: "var(--text-faint)", fontSize: "10px" }}>{cust.id}</p>
                       </div>
                     </div>
                   </td>
@@ -155,13 +155,13 @@ export default function CustomersPage() {
                   {/* Employment */}
                   <td className="px-3 py-3">
                     <p className="text-white text-xs">{cust.employerName}</p>
-                    <p style={{ color: "#64748b", fontSize: "10px" }}>{cust.employmentType}</p>
+                    <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>{cust.employmentType}</p>
                   </td>
 
                   {/* Income */}
                   <td className="px-3 py-3 whitespace-nowrap">
-                    <span className="font-medium text-white">{formatCurrency(cust.annualIncome)}</span>
-                    <p style={{ color: "#64748b", fontSize: "10px" }}>per annum</p>
+                    <span className="font-medium" style={{ color: "var(--text-primary)" }}>{formatCurrency(cust.annualIncome)}</span>
+                    <p style={{ color: "var(--text-muted)", fontSize: "10px" }}>per annum</p>
                   </td>
 
                   {/* Active Loans */}
@@ -177,9 +177,9 @@ export default function CustomersPage() {
                   {/* Total Borrowed */}
                   <td className="px-3 py-3 whitespace-nowrap">
                     {cust.totalBorrowed > 0 ? (
-                      <span className="font-medium text-white">{formatCurrency(cust.totalBorrowed)}</span>
+                      <span className="font-medium" style={{ color: "var(--text-primary)" }}>{formatCurrency(cust.totalBorrowed)}</span>
                     ) : (
-                      <span style={{ color: "#64748b" }}>—</span>
+                      <span style={{ color: "var(--text-muted)" }}>—</span>
                     )}
                   </td>
 
@@ -222,9 +222,9 @@ export default function CustomersPage() {
           {/* Pagination */}
           <div
             className="flex items-center justify-between px-4 py-3 border-t"
-            style={{ borderColor: "#1e2a3a" }}
+            style={{ borderColor: "var(--border)" }}
           >
-            <p className="text-xs" style={{ color: "#475569" }}>
+            <p className="text-xs" style={{ color: "var(--text-faint)" }}>
               Showing {mockCustomers.length} of {mockCustomers.length} customers
             </p>
             <div className="flex items-center gap-1">

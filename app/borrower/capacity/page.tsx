@@ -30,16 +30,16 @@ export default function CapacityPage() {
   const maxPct = maxProperty > 0 ? Math.min(100, Math.round((maxBorrow / maxProperty) * 100)) : 0;
 
   const inputCls = "w-full px-3 py-2.5 rounded-lg text-sm border outline-none focus:border-blue-500 transition-colors";
-  const inputStyle = { background: "#0a0e1a", borderColor: "#1e2a3a", color: "#e2e8f0" };
+  const inputStyle = { background: "var(--bg-panel)", borderColor: "var(--border)", color: "var(--text-primary)" };
   const labelCls = "block text-xs font-medium mb-1.5";
-  const labelStyle = { color: "#94a3b8" };
+  const labelStyle = { color: "var(--text-secondary)" };
 
   return (
     <BorrowerShell>
       <div className="p-8 max-w-5xl mx-auto">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-white mb-1">Borrowing Capacity Calculator</h1>
-          <p className="text-sm" style={{ color: "#64748b" }}>
+          <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--text-primary)" }}>Borrowing Capacity Calculator</h1>
+          <p className="text-sm" style={{ color: "var(--text-muted)" }}>
             Estimate how much you can borrow based on your income and expenses
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function CapacityPage() {
         <div className="grid grid-cols-2 gap-6">
           {/* Left: Inputs */}
           <div className="space-y-5">
-            <div className="rounded-xl border p-6" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+            <div className="rounded border p-6" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
               <h2 className="font-semibold text-white text-sm mb-5">Your Financial Details</h2>
 
               {/* Annual Income */}
@@ -121,9 +121,9 @@ export default function CapacityPage() {
                     <button
                       key={n}
                       onClick={() => setDependents(n)}
-                      className="flex-1 py-2 rounded-lg text-sm font-medium transition-all"
+                      className="flex-1 py-2 rounded text-sm font-medium transition-all"
                       style={{
-                        background: dependents === n ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "#0a0e1a",
+                        background: dependents === n ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "var(--bg-panel)",
                         color: dependents === n ? "white" : "#64748b",
                         border: `1px solid ${dependents === n ? "transparent" : "#1e2a3a"}`,
                       }}
@@ -156,9 +156,9 @@ export default function CapacityPage() {
                     <button
                       key={value}
                       onClick={() => setEmploymentType(value)}
-                      className="flex-1 py-2 rounded-lg text-xs font-medium transition-all"
+                      className="flex-1 py-2 rounded text-xs font-medium transition-all"
                       style={{
-                        background: employmentType === value ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "#0a0e1a",
+                        background: employmentType === value ? "linear-gradient(135deg, #1d4ed8, #7c3aed)" : "var(--bg-panel)",
                         color: employmentType === value ? "white" : "#64748b",
                         border: `1px solid ${employmentType === value ? "transparent" : "#1e2a3a"}`,
                       }}
@@ -180,39 +180,39 @@ export default function CapacityPage() {
           <div className="space-y-4">
             {/* Max Borrowing */}
             <div
-              className="rounded-xl p-6"
+              className="rounded p-6"
               style={{ background: "linear-gradient(135deg, rgba(29,78,216,0.15), rgba(124,58,237,0.15))", border: "1px solid rgba(29,78,216,0.3)" }}
             >
               <p className="text-xs font-medium mb-1" style={{ color: "#93c5fd" }}>Estimated Maximum Borrowing</p>
               <p className="text-5xl font-bold text-white mb-2">
                 ${maxBorrow.toLocaleString()}
               </p>
-              <p className="text-xs" style={{ color: "#64748b" }}>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
                 Based on {employmentType === "payg" ? "PAYG" : employmentType === "contractor" ? "contractor" : "self-employed"} income of ${totalIncome.toLocaleString()}/yr
               </p>
             </div>
 
             {/* Sub-metrics */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border p-4" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-                <p className="text-xs mb-1" style={{ color: "#64748b" }}>Comfortable Borrowing</p>
+              <div className="rounded border p-4" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+                <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>Comfortable Borrowing</p>
                 <p className="text-xl font-bold text-emerald-400">${comfortable.toLocaleString()}</p>
-                <p className="text-xs mt-1" style={{ color: "#475569" }}>80% of maximum</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>80% of maximum</p>
               </div>
-              <div className="rounded-xl border p-4" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-                <p className="text-xs mb-1" style={{ color: "#64748b" }}>Max Property Price</p>
-                <p className="text-xl font-bold text-white">${maxProperty.toLocaleString()}</p>
-                <p className="text-xs mt-1" style={{ color: "#475569" }}>At 80% LVR</p>
+              <div className="rounded border p-4" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+                <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>Max Property Price</p>
+                <p className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>${maxProperty.toLocaleString()}</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>At 80% LVR</p>
               </div>
-              <div className="col-span-2 rounded-xl border p-4" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
-                <p className="text-xs mb-1" style={{ color: "#64748b" }}>Est. Monthly Repayment</p>
+              <div className="col-span-2 rounded border p-4" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
+                <p className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>Est. Monthly Repayment</p>
                 <p className="text-xl font-bold text-blue-400">${monthlyRepayment.toLocaleString()}</p>
-                <p className="text-xs mt-1" style={{ color: "#475569" }}>At 5.89% p.a. · 30 year term · P&amp;I</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-faint)" }}>At 5.89% p.a. · 30 year term · P&amp;I</p>
               </div>
             </div>
 
             {/* Zone Bar */}
-            <div className="rounded-xl border p-5" style={{ background: "#0d1117", borderColor: "#1e2a3a" }}>
+            <div className="rounded border p-5" style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}>
               <h3 className="text-xs font-semibold text-white mb-4">Borrowing Zones</h3>
               <div className="relative h-4 rounded-full overflow-hidden mb-3" style={{ background: "#1e2a3a" }}>
                 <div
@@ -228,7 +228,7 @@ export default function CapacityPage() {
                   }}
                 />
               </div>
-              <div className="flex items-center justify-between text-xs" style={{ color: "#64748b" }}>
+              <div className="flex items-center justify-between text-xs" style={{ color: "var(--text-muted)" }}>
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                   Comfortable
@@ -246,11 +246,11 @@ export default function CapacityPage() {
 
             {/* Disclaimer */}
             <div
-              className="rounded-xl p-4 flex items-start gap-3"
-              style={{ background: "rgba(100,116,139,0.08)", border: "1px solid #1e2a3a" }}
+              className="rounded p-4 flex items-start gap-3"
+              style={{ background: "rgba(100,116,139,0.08)", border: "1px solid var(--border)" }}
             >
-              <Info size={14} style={{ color: "#64748b" }} className="flex-shrink-0 mt-0.5" />
-              <p className="text-xs leading-relaxed" style={{ color: "#475569" }}>
+              <Info size={14} style={{ color: "var(--text-muted)" }} className="flex-shrink-0 mt-0.5" />
+              <p className="text-xs leading-relaxed" style={{ color: "var(--text-faint)" }}>
                 This is an estimate only. Actual borrowing capacity is determined by your lender based on a full
                 assessment including credit history, HEM expenses, and serviceability policy. Consult a licensed
                 mortgage broker for personalised advice.
